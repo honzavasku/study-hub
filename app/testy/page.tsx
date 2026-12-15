@@ -1,0 +1,575 @@
+"use client";
+
+import { AlertTriangle, ArrowRight, CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Swords, Timer, Trophy } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { BossBar, bossHp } from "@/components/game";
+import { TaskView } from "@/components/tasks";
+import { Bar, PageHeader, ProgressRing, Segmented, cx, toneFor } from "@/components/ui";
+import { formatPoints, gradeTask, percent } from "@/lib/grade";
+import { rewardTest, useGame } from "@/lib/game";
+import { kindAverages, markSeen, readSeen, saveResult, useResults } from "@/lib/progress";
+import { useLocal } from "@/lib/storage";
+import { formatDuration } from "@/lib/dates";
+import {
+  FULL_TEST_POINTS,
+  PASS_PERCENT,
+  TASK_META,
+  TASK_ORDER,
+  type Task,
+  type TaskKind,
+  type TaskResult,
+  type TestData,
+} from "@/lib/types";
+import { UNITS } from "@/lib/vocab";
+
+interface Graded {
+  seconds: number;
+  earned: number;
+  max: number;
+  results: Record<string, TaskResult>;
+  reward?: { xp: number; boss: boolean; win: boolean };
+}
+interface Current {
+  test: TestData;
+  answers: Record<string, string[]>;
+  startedAt: number;
+  graded: Graded | null;
+}
+
+const K_CURRENT = "aj:current";
+const NO_CURRENT: Current | null = null;
+
+const expectedKinds = (t: TestData): TaskKind[] => (t.mode === "full" ? TASK_ORDER : [t.mode]);
+
+/* ------------------------------------------------------------------ */
+
+export default function TestyPage() {
+  const [current, setCurrent] = useLocal<Current | null>(K_CURRENT, NO_CURRENT);
+  const [results] = useResults();
+  const [unit, setUnit] = useState<number | null>(null);
+  const [pending, setPending] = useState<TaskKind[]>([]);
+  const [errors, setErrors] = useState<Partial<Record<TaskKind, string>>>({});
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [fresh, setFresh] = useState(false);
+
+  async function load(testId: string, kind: TaskKind, forUnit: number | null, forceFresh = fresh) {
+    setPending((p) => [...p.filter((k) => k !== kind), kind]);
+    setErrors((e) => {
+      const next = { ...e };
+      delete next[kind];
+      return next;
+    });
+    try {
+      const res = await fetch("/api/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, unit: forUnit, fresh: forceFresh, exclude: readSeen() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Generování selhalo");
+      if (typeof data.id === "string") markSeen(data.id);
+      setCurrent((prev) =>
+        prev && prev.test.id === testId
+          ? { ...prev, test: { ...prev.test, tasks: [...prev.test.tasks.filter((t) => t.kind !== kind), data as Task] } }
+          : prev,
+      );
+    } catch (e) {
+      setErrors((prev) => ({ ...prev, [kind]: e instanceof Error ? e.message : "Chyba" }));
+    } finally {
+      setPending((p) => p.filter((k) => k !== kind));
+    }
+  }
+
+  function start(mode: "full" | TaskKind) {
+    const test: TestData = {
+      id: crypto.randomUUID().slice(0, 12),
+      createdAt: Date.now(),
+      mode,
+      unit,
+      tasks: [],
+    };
+    setCurrent({ test, answers: {}, startedAt: Date.now(), graded: null });
+    setConfirmDiscard(false);
+    for (const k of mode === "full" ? TASK_ORDER : [mode]) void load(test.id, k, unit);
+  }
+
+  function discard() {
+    setCurrent(null);
+    setPending([]);
+    setErrors({});
+    setConfirmDiscard(false);
+    window.scrollTo({ top: 0 });
+  }
+
+  if (!current) {
+    return <Hub unit={unit} setUnit={setUnit} start={start} results={results} fresh={fresh} setFresh={setFresh} />;
+  }
+
+  return (
+    <Runner
+      current={current}
+      setCurrent={setCurrent}
+      pending={pending}
+      errors={errors}
+      retry={(k) => void load(current.test.id, k, current.test.unit)}
+      discard={discard}
+      confirmDiscard={confirmDiscard}
+      setConfirmDiscard={setConfirmDiscard}
+      again={() => start(current.test.mode)}
+    />
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Rozcestník
+ * ------------------------------------------------------------------ */
+
+function Hub({
+  unit,
+  setUnit,
+  start,
+  results,
+  fresh,
+  setFresh,
+}: {
+  unit: number | null;
+  setUnit: (u: number | null) => void;
+  start: (m: "full" | TaskKind) => void;
+  results: ReturnType<typeof useResults>[0];
+  fresh: boolean;
+  setFresh: (v: boolean) => void;
+}) {
+  const [usage, setUsage] = useState<{ used: number; limit: number; pool: Record<string, number> } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/usage")
+      .then((r) => r.json())
+      .then((u) => alive && setUsage(u))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const poolTotal = usage ? Object.values(usage.pool).reduce((a, b) => a + b, 0) : 0;
+  const [game] = useGame();
+  const bestFull = Math.max(0, ...results.filter((r) => r.mode === "full").map((r) => percent(r.earned, r.max)));
+
+  const avgs = useMemo(() => kindAverages(results), [results]);
+  const fullCount = results.filter((r) => r.mode === "full").length;
+
+  return (
+    <>
+      <PageHeader eyebrow="Testy generuje Claude a správnost klíče ověřuje druhým průchodem" title="Vyber, co chceš procvičit" />
+
+      <div className="card fade-up mb-6 p-5 sm:p-6">
+        <p className="eyebrow mb-3">Téma (okruh slovíček)</p>
+        <div className="flex flex-wrap gap-2">
+          <button className="chip" data-active={unit === null} onClick={() => setUnit(null)}>
+            Mix všeho
+          </button>
+          {UNITS.map((u) => (
+            <button key={u.unit} className="chip" data-active={unit === u.unit} onClick={() => setUnit(u.unit)}>
+              Unit {u.unit} · {u.short}
+            </button>
+          ))}
+        </div>
+
+        <p className="eyebrow mb-3 mt-5">Odkud úlohy brát</p>
+        <Segmented
+          value={fresh ? "fresh" : "pool"}
+          onChange={(v) => setFresh(v === "fresh")}
+          options={[
+            { value: "pool", label: "Nejdřív ze zásoby (zdarma)" },
+            { value: "fresh", label: "Vždy nově od Claude" },
+          ]}
+        />
+        {usage && (
+          <p className="mt-2 text-sm text-muted">
+            V zásobě {poolTotal} úloh. Dnes nově vygenerováno {usage.used} z {usage.limit}
+            {usage.used >= usage.limit ? " – limit vyčerpán, zbývá jen zásoba." : "."}
+          </p>
+        )}
+      </div>
+
+      <button
+        onClick={() => start("full")}
+        className="card hover-lift fade-up group mb-6 flex w-full flex-wrap items-center justify-between gap-6 p-6 text-left sm:p-7"
+      >
+        <div className="min-w-[260px] flex-1">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-bad/12 px-2 py-1 text-xs font-medium text-bad">
+            <Swords className="size-3.5" /> Boss fight
+          </p>
+          <h2 className="display text-2xl">Celý test = zkouška nanečisto</h2>
+          <p className="mt-1.5 max-w-md text-sm text-muted">
+            5 částí jako v Moodlu, {FULL_TEST_POINTS} bodů. Boss padne, když dáš aspoň {PASS_PERCENT} % ({Math.ceil((FULL_TEST_POINTS * PASS_PERCENT) / 100)} b.). Výhra dá +100 XP.
+          </p>
+          <div className="mt-4 max-w-md">
+            <BossBar hp={fullCount > 0 ? bossHp(bestFull, PASS_PERCENT) : 100} label="Boss: Písemka 25. 1." />
+            <p className="mt-1.5 text-xs text-muted">
+              {game.bossWins > 0 ? `Poražen ${game.bossWins}×` : "Zatím neporažen"}
+              {fullCount > 0 && ` · nejlepší pokus ${bestFull} %`}
+            </p>
+          </div>
+        </div>
+        <span className="btn btn-primary">
+          Do boje <ArrowRight className="size-4" />
+        </span>
+      </button>
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {TASK_ORDER.map((kind, i) => {
+          const meta = TASK_META[kind];
+          const avg = avgs[kind];
+          return (
+            <button
+              key={kind}
+              onClick={() => start(kind)}
+              className="card hover-lift fade-up flex flex-col gap-3 p-5 text-left"
+              style={{ animationDelay: `${60 + i * 50}ms` }}
+            >
+              <div className="flex items-center justify-between">
+                <span className="grid size-8 place-items-center rounded-lg bg-surface-2 text-sm font-semibold">{i + 1}</span>
+                <span className="text-xs font-semibold text-muted">
+                  {meta.points} b. · ~{meta.minutes} min
+                </span>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold">{meta.label}</h3>
+                <p className="mt-1 text-sm text-muted">{meta.blurb}</p>
+              </div>
+              <div className="mt-auto">
+                {avg === null ? (
+                  <p className="text-xs font-semibold text-muted">Zatím nezkoušeno</p>
+                ) : (
+                  <>
+                    <div className="mb-1.5 flex justify-between text-xs font-semibold">
+                      <span className="text-muted">Průměr posledních pokusů</span>
+                      <span>{avg} %</span>
+                    </div>
+                    <Bar value={avg} tone={toneFor(avg)} mark={PASS_PERCENT} />
+                  </>
+                )}
+              </div>
+            </button>
+          );
+        })}
+
+        <div className="card-flat flex flex-col gap-3 border-dashed p-5 opacity-80">
+          <div className="flex items-center justify-between">
+            <span className="grid size-9 place-items-center rounded-xl bg-surface-2 text-muted">
+              <Headphones className="size-[18px]" />
+            </span>
+            <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">Brzy</span>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Listening</h3>
+            <p className="mt-1 text-sm text-muted">Nahrávka namluvená ElevenLabs. Přidáme po dokončení zbytku.</p>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ *
+ * Průběh testu a vyhodnocení
+ * ------------------------------------------------------------------ */
+
+function Runner({
+  current,
+  setCurrent,
+  pending,
+  errors,
+  retry,
+  discard,
+  confirmDiscard,
+  setConfirmDiscard,
+  again,
+}: {
+  current: Current;
+  setCurrent: (v: Current | null | ((p: Current | null) => Current | null)) => void;
+  pending: TaskKind[];
+  errors: Partial<Record<TaskKind, string>>;
+  retry: (k: TaskKind) => void;
+  discard: () => void;
+  confirmDiscard: boolean;
+  setConfirmDiscard: (v: boolean) => void;
+  again: () => void;
+}) {
+  const { test, answers, graded } = current;
+  const expected = expectedKinds(test);
+  const tasksByKind = new Map(test.tasks.map((t) => [t.kind, t]));
+  const ready = expected.filter((k) => tasksByKind.has(k)).length;
+  const allReady = ready === expected.length;
+
+  /* stopky */
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (graded) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [graded]);
+  const seconds = graded ? graded.seconds : Math.max(0, Math.floor((now - current.startedAt) / 1000));
+
+  const answered = test.tasks.reduce((n, t) => n + (answers[t.id] ?? []).filter((a) => a && a.trim()).length, 0);
+  const totalItems = test.tasks.reduce((n, t) => n + gradeTask(t, []).total, 0);
+
+  const setAnswer = (taskId: string, i: number, value: string) =>
+    setCurrent((prev) => {
+      if (!prev) return prev;
+      const arr = [...(prev.answers[taskId] ?? [])];
+      arr[i] = value;
+      return { ...prev, answers: { ...prev.answers, [taskId]: arr } };
+    });
+
+  function finish() {
+    const results: Record<string, TaskResult> = {};
+    let earned = 0;
+    let max = 0;
+    for (const t of test.tasks) {
+      const r = gradeTask(t, answers[t.id]);
+      results[t.id] = r;
+      earned += r.earned;
+      max += r.max;
+    }
+    const secs = Math.max(1, Math.floor((Date.now() - current.startedAt) / 1000));
+    saveResult({
+      id: test.id,
+      at: Date.now(),
+      mode: test.mode,
+      unit: test.unit,
+      earned,
+      max,
+      seconds: secs,
+      tasks: test.tasks.map((t) => ({ kind: t.kind, earned: results[t.id].earned, max: results[t.id].max })),
+    });
+    const reward = rewardTest(
+      test.mode,
+      test.tasks.map((t) => ({ kind: t.kind, earned: results[t.id].earned, max: results[t.id].max })),
+      earned,
+      max,
+    );
+    setCurrent((prev) => (prev ? { ...prev, graded: { seconds: secs, earned, max, results, reward } } : prev));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  return (
+    <>
+      {/* horní lišta */}
+      <div className="sticky top-[57px] z-20 -mx-4 mb-6 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:top-0">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">
+              {test.mode === "full" ? "Celý test" : TASK_META[test.mode].label}
+              <span className="font-medium text-muted"> · {test.unit ? `Unit ${test.unit}` : "Mix"}</span>
+            </p>
+            {!graded && (
+              <div className="mt-1.5 flex items-center gap-3">
+                <div className="w-40 max-w-[40vw]">
+                  <Bar value={totalItems ? (answered / totalItems) * 100 : 0} height={6} />
+                </div>
+                <span className="text-xs font-semibold text-muted">
+                  {answered}/{totalItems || "…"} vyplněno
+                </span>
+              </div>
+            )}
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums text-muted">
+            <Timer className="size-4" /> {formatDuration(seconds)}
+          </span>
+          {confirmDiscard ? (
+            <span className="flex items-center gap-2">
+              <button className="btn !bg-bad !text-white" onClick={discard}>
+                Opravdu zahodit
+              </button>
+              <button className="btn" onClick={() => setConfirmDiscard(false)}>
+                Ne
+              </button>
+            </span>
+          ) : graded ? (
+            <span className="flex gap-2">
+              <button className="btn" onClick={discard}>
+                Zpět na výběr
+              </button>
+              <button className="btn btn-primary" onClick={again}>
+                <RotateCcw className="size-4" /> Nový test
+              </button>
+            </span>
+          ) : (
+            <span className="flex gap-2">
+              <button className="btn btn-ghost" onClick={() => setConfirmDiscard(true)}>
+                Zahodit
+              </button>
+              <button className="btn btn-primary" onClick={finish} disabled={test.tasks.length === 0}>
+                <CheckCircle2 className="size-4" /> Vyhodnotit
+              </button>
+            </span>
+          )}
+        </div>
+      </div>
+
+      {graded && <ResultHero graded={graded} test={test} />}
+
+      <div className="space-y-6">
+        {expected.map((kind, i) => {
+          const task = tasksByKind.get(kind);
+          if (task) {
+            return (
+              <TaskView
+                key={task.id}
+                index={i}
+                task={task}
+                answers={answers[task.id] ?? []}
+                setAnswer={(idx, v) => setAnswer(task.id, idx, v)}
+                result={graded?.results[task.id]}
+              />
+            );
+          }
+          return (
+            <Placeholder
+              key={kind}
+              index={i}
+              kind={kind}
+              loading={pending.includes(kind)}
+              error={errors[kind]}
+              retry={() => retry(kind)}
+            />
+          );
+        })}
+      </div>
+
+      {!graded && allReady && (
+        <div className="mt-8 flex justify-end">
+          <button className="btn btn-primary !px-7 !py-3" onClick={finish}>
+            <CheckCircle2 className="size-5" /> Vyhodnotit test
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Placeholder({
+  index,
+  kind,
+  loading,
+  error,
+  retry,
+}: {
+  index: number;
+  kind: TaskKind;
+  loading: boolean;
+  error?: string;
+  retry: () => void;
+}) {
+  const meta = TASK_META[kind];
+  return (
+    <section className="card p-5 sm:p-7">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="grid size-8 place-items-center rounded-lg bg-surface-2 text-sm font-semibold">{index + 1}</span>
+        <div>
+          <h2 className="text-lg font-semibold leading-tight">{meta.label}</h2>
+          <p className="text-xs text-muted">{meta.points} b.</p>
+        </div>
+      </div>
+      {error ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-bad/40 bg-bad/10 p-4 text-sm">
+          <AlertTriangle className="size-5 shrink-0 text-bad" />
+          <span className="min-w-0 flex-1 font-medium">{error}</span>
+          <button className="btn" onClick={retry}>
+            <RotateCcw className="size-4" /> Zkusit znovu
+          </button>
+        </div>
+      ) : loading ? (
+        <div>
+          <p className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-muted">
+            <Loader2 className="size-4 animate-spin" /> Claude píše úlohu a ověřuje klíč…
+          </p>
+          <div className="space-y-3">
+            <div className="skeleton h-4 w-11/12" />
+            <div className="skeleton h-4 w-full" />
+            <div className="skeleton h-4 w-9/12" />
+            <div className="skeleton h-10 w-2/3" />
+          </div>
+        </div>
+      ) : (
+        <button className="btn btn-primary" onClick={retry}>
+          <Sparkles className="size-4" /> Vygenerovat úlohu
+        </button>
+      )}
+    </section>
+  );
+}
+
+function ResultHero({ graded, test }: { graded: Graded; test: TestData }) {
+  const p = percent(graded.earned, graded.max);
+  const pass = p >= PASS_PERCENT;
+  const needed = Math.ceil((graded.max * PASS_PERCENT) / 100 - 1e-9);
+  const missing = Math.max(0, needed - graded.earned);
+  const boss = graded.reward?.boss ?? false;
+  const [hp, setHp] = useState(100);
+  useEffect(() => {
+    if (!boss) return;
+    const t = setTimeout(() => setHp(bossHp(p, PASS_PERCENT)), 350);
+    return () => clearTimeout(t);
+  }, [boss, p]);
+  return (
+    <div className="card fade-up mb-6 overflow-hidden p-6 sm:p-8">
+      <div className="flex flex-wrap items-center gap-8">
+        <ProgressRing value={p} size={150} stroke={13} mark={PASS_PERCENT} tone={pass ? "ok" : p >= 45 ? "warn" : "bad"}>
+          <div>
+            <p className="display text-3xl leading-none">{p} %</p>
+            <p className="mt-1 text-xs font-semibold text-muted">
+              {formatPoints(graded.earned)} / {graded.max} b.
+            </p>
+          </div>
+        </ProgressRing>
+        <div className="min-w-[240px] flex-1">
+          <p className={cx("mb-1 inline-flex items-center gap-2 text-sm font-semibold", pass ? "text-ok" : "text-warn")}>
+            <Trophy className="size-4" /> {pass ? "Za 60 % jsi nad čarou" : "Zatím pod hranicí 60 %"}
+          </p>
+          <h2 className="display text-2xl sm:text-3xl">
+            {pass ? "To by prošlo." : `Chybí ${formatPoints(missing)} b. k ústní.`}
+          </h2>
+          <p className="mt-2 text-sm text-muted">
+            Čas {formatDuration(graded.seconds)}. Projdi si vysvětlení u červených odpovědí, nejvíc to pomáhá.
+          </p>
+          {graded.reward && (
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand/12 px-3 py-1 text-sm font-semibold text-brand">
+              <Sparkles className="size-3.5" /> +{graded.reward.xp} XP
+            </p>
+          )}
+          {boss && (
+            <div className="mt-5 rounded-xl border border-line bg-surface-2/50 p-4">
+              <BossBar hp={hp} />
+              <p className="mt-2 text-sm text-muted">
+                {graded.reward?.win
+                  ? "Boss poražen. Tohle by na písemce stačilo."
+                  : `Boss přežil. Dej aspoň ${PASS_PERCENT} %, aby padl, chybí ${formatPoints(missing)} b.`}
+              </p>
+            </div>
+          )}
+          {test.tasks.length > 1 && (
+            <div className="mt-5 grid gap-2.5">
+              {test.tasks.map((t) => {
+                const r = graded.results[t.id];
+                const tp = percent(r.earned, r.max);
+                return (
+                  <div key={t.id} className="flex items-center gap-3 text-sm">
+                    <span className="w-28 shrink-0 font-semibold">{TASK_META[t.kind].label}</span>
+                    <div className="flex-1">
+                      <Bar value={tp} tone={toneFor(tp)} mark={PASS_PERCENT} height={7} />
+                    </div>
+                    <span className="w-16 shrink-0 text-right font-semibold tabular-nums">
+                      {formatPoints(r.earned)}/{r.max}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

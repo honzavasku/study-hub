@@ -1,0 +1,161 @@
+{
+ "connectors": [
+  {
+   "en": "additionally",
+   "cz": "navíc",
+   "usage": "also, in addition"
+  },
+  {
+   "en": "although / even though",
+   "cz": "ačkoliv / přestože",
+   "usage": "despite something"
+  },
+  {
+   "en": "and",
+   "cz": "a",
+   "usage": "connects two similar ideas"
+  },
+  {
+   "en": "but / however",
+   "cz": "ale / nicméně",
+   "usage": "contrasts two ideas"
+  },
+  {
+   "en": "finally / lastly",
+   "cz": "nakonec",
+   "usage": "the last point"
+  },
+  {
+   "en": "furthermore",
+   "cz": "kromě toho",
+   "usage": "in addition, moreover"
+  },
+  {
+   "en": "in order to",
+   "cz": "aby, za účelem",
+   "usage": "shows purpose"
+  },
+  {
+   "en": "meanwhile",
+   "cz": "mezitím",
+   "usage": "at the same time"
+  },
+  {
+   "en": "moreover",
+   "cz": "navíc",
+   "usage": "adds more information"
+  },
+  {
+   "en": "nevertheless",
+   "cz": "přesto, nicméně",
+   "usage": "despite that"
+  },
+  {
+   "en": "not only... but also",
+   "cz": "nejen... ale také",
+   "usage": "emphasises two things"
+  },
+  {
+   "en": "such as / like",
+   "cz": "jako například",
+   "usage": "gives examples"
+  },
+  {
+   "en": "therefore / thus",
+   "cz": "proto / tudíž",
+   "usage": "shows result"
+  },
+  {
+   "en": "whereas / while",
+   "cz": "zatímco",
+   "usage": "shows contrast between two facts"
+  },
+  {
+   "en": "whether",
+   "cz": "zda / ať",
+   "usage": "introduces alternatives"
+  }
+ ],
+ "prepositions": [
+  {
+   "en": "apply FOR",
+   "cz": "žádat o",
+   "usage": "to request formally (a job)"
+  },
+  {
+   "en": "back UP",
+   "cz": "podpořit",
+   "usage": "to support or reinforce"
+  },
+  {
+   "en": "benefit FROM",
+   "cz": "těžit z",
+   "usage": "to gain advantage from"
+  },
+  {
+   "en": "comply WITH",
+   "cz": "dodržovat",
+   "usage": "to obey rules"
+  },
+  {
+   "en": "consist OF",
+   "cz": "skládat se z",
+   "usage": "to be made up of"
+  },
+  {
+   "en": "contribute TO",
+   "cz": "přispět k",
+   "usage": "to give to / help with"
+  },
+  {
+   "en": "deal WITH",
+   "cz": "zabývat se",
+   "usage": "to handle something"
+  },
+  {
+   "en": "due TO",
+   "cz": "kvůli",
+   "usage": "because of"
+  },
+  {
+   "en": "focus ON",
+   "cz": "soustředit se na",
+   "usage": "to concentrate on"
+  },
+  {
+   "en": "in spite OF / despite",
+   "cz": "navzdory",
+   "usage": "regardless of"
+  },
+  {
+   "en": "invest IN",
+   "cz": "investovat do",
+   "usage": "to put money into"
+  },
+  {
+   "en": "lead TO",
+   "cz": "vést k",
+   "usage": "to result in"
+  },
+  {
+   "en": "rely ON",
+   "cz": "spoléhat na",
+   "usage": "to depend on"
+  },
+  {
+   "en": "responsible FOR",
+   "cz": "zodpovědný za",
+   "usage": "in charge of"
+  },
+  {
+   "en": "result IN",
+   "cz": "vést k, vyústit",
+   "usage": "to lead to / cause"
+  },
+  {
+   "en": "sticking TO",
+   "cz": "držet se",
+   "usage": "to follow rules/plan"
+  }
+ ]
+}
