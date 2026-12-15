@@ -7,8 +7,8 @@ import { TaskView } from "@/components/tasks";
 import { Bar, PageHeader, ProgressRing, Segmented, cx, toneFor } from "@/components/ui";
 import { formatPoints, gradeTask, percent } from "@/lib/grade";
 import { rewardTest, useGame } from "@/lib/game";
-import { kindAverages, markSeen, readSeen, saveResult, useResults } from "@/lib/progress";
-import { useLocal } from "@/lib/storage";
+import { K_ACCESS, kindAverages, markSeen, readAccess, readSeen, saveResult, useAccess, useResults } from "@/lib/progress";
+import { useLocal, writeLocal } from "@/lib/storage";
 import { formatDuration } from "@/lib/dates";
 import {
   FULL_TEST_POINTS,
@@ -62,10 +62,11 @@ export default function TestyPage() {
     try {
       const res = await fetch("/api/generate", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-access-code": readAccess() },
         body: JSON.stringify({ kind, unit: forUnit, fresh: forceFresh, exclude: readSeen() }),
       });
       const data = await res.json();
+      if (res.status === 401 && data.code === "access") writeLocal(K_ACCESS, "");
       if (!res.ok) throw new Error(data.error ?? "Generování selhalo");
       if (typeof data.id === "string") markSeen(data.id);
       setCurrent((prev) =>
@@ -139,7 +140,11 @@ function Hub({
   fresh: boolean;
   setFresh: (v: boolean) => void;
 }) {
-  const [usage, setUsage] = useState<{ used: number; limit: number; pool: Record<string, number> } | null>(null);
+  const [usage, setUsage] = useState<{ used: number; limit: number; pool: Record<string, number>; accessRequired?: boolean } | null>(null);
+  const [access, setAccess] = useAccess();
+  const [codeInput, setCodeInput] = useState("");
+  const [codeError, setCodeError] = useState("");
+  const [checking, setChecking] = useState(false);
   useEffect(() => {
     let alive = true;
     fetch("/api/usage")
@@ -150,6 +155,25 @@ function Hub({
       alive = false;
     };
   }, []);
+  async function submitCode() {
+    if (!codeInput.trim()) return;
+    setChecking(true);
+    setCodeError("");
+    try {
+      const res = await fetch("/api/access", { method: "POST", headers: { "x-access-code": codeInput.trim() } });
+      if (res.ok) {
+        setAccess(codeInput.trim());
+        setCodeInput("");
+      } else {
+        setCodeError("Špatný přístupový kód.");
+      }
+    } catch {
+      setCodeError("Server neodpovídá, zkus to znovu.");
+    } finally {
+      setChecking(false);
+    }
+  }
+  const needsCode = Boolean(usage?.accessRequired) && !access;
   const poolTotal = usage ? Object.values(usage.pool).reduce((a, b) => a + b, 0) : 0;
   const [game] = useGame();
   const bestFull = Math.max(0, ...results.filter((r) => r.mode === "full").map((r) => percent(r.earned, r.max)));
@@ -174,6 +198,33 @@ function Hub({
           ))}
         </div>
 
+        {needsCode && (
+          <div className="mt-5 rounded-xl border border-line bg-surface-2/50 p-4">
+            <p className="text-sm font-semibold">Přístupový kód pro generování</p>
+            <p className="mt-0.5 text-sm text-muted">Úlohy ze zásoby jdou i bez něj. Nové od Claude vyžadují kód, protože se za ně platí.</p>
+            <form
+              className="mt-3 flex flex-wrap gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void submitCode();
+              }}
+            >
+              <input
+                className="input min-w-[200px] flex-1 !py-2"
+                type="password"
+                autoComplete="off"
+                placeholder="Přístupový kód"
+                value={codeInput}
+                onChange={(e) => setCodeInput(e.target.value)}
+              />
+              <button className="btn btn-primary" disabled={checking || !codeInput.trim()}>
+                Ověřit
+              </button>
+            </form>
+            {codeError && <p className="mt-2 text-sm text-bad">{codeError}</p>}
+          </div>
+        )}
+
         <p className="eyebrow mb-3 mt-5">Odkud úlohy brát</p>
         <Segmented
           value={fresh ? "fresh" : "pool"}
@@ -187,6 +238,14 @@ function Hub({
           <p className="mt-2 text-sm text-muted">
             V zásobě {poolTotal} úloh. Dnes nově vygenerováno {usage.used} z {usage.limit}
             {usage.used >= usage.limit ? " – limit vyčerpán, zbývá jen zásoba." : "."}
+            {usage.accessRequired && access && (
+              <>
+                {" "}Kód ověřen.{" "}
+                <button className="underline" onClick={() => setAccess("")}>
+                  Odhlásit
+                </button>
+              </>
+            )}
           </p>
         )}
       </div>

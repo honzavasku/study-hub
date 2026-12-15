@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { isAuthorized } from "@/lib/access";
 import { generateTask } from "@/lib/claude";
 import { pickFromPool } from "@/lib/pool";
 import { TASK_ORDER, type TaskKind } from "@/lib/types";
@@ -29,6 +30,14 @@ export async function POST(request: Request) {
     const seen = new Set(Array.isArray(body.exclude) ? body.exclude.filter((x) => typeof x === "string") : []);
     const pooled = pickFromPool(kind, unit, seen);
     if (pooled) return Response.json(pooled, { headers: { "x-source": "pool" } });
+  }
+
+  // Zásoba je zdarma, ale za generování od Claude se platí, tak jen s kódem.
+  if (!isAuthorized(request.headers.get("x-access-code"))) {
+    return Response.json(
+      { error: "Pro generování nových úloh zadej přístupový kód (Testy → nahoře).", code: "access" },
+      { status: 401 },
+    );
   }
 
   const bypassLimit = body.pool === true && process.env.NODE_ENV !== "production";

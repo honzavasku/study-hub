@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AJ Hub
 
-## Getting Started
+Studijní portál na písemku z angličtiny (2AJ212, Business English) ve stylu hry:
+testy ve formátu Moodlu generované Claudem, slovíčka s rozestupovým opakováním,
+příručka, pokrok, XP, levely, denní úkoly, odznaky a boss fight.
 
-First, run the development server:
+Pokrok se ukládá jen v prohlížeči (localStorage), není tu databáze ani účty.
+
+## Spuštění lokálně
 
 ```bash
+npm install
+cp .env.example .env.local   # doplň ANTHROPIC_API_KEY
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Nasazení na Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Na vercel.com se přihlas přes GitHub a zvol **Add New → Project**, importuj toto repo.
+2. V **Environment Variables** nastav:
+   - `ANTHROPIC_API_KEY` – klíč z Anthropic Console
+   - `ACCESS_CODE` – libovolný kód, kterým odemkneš generování nových úloh
+   - volitelně `CLAUDE_MODEL`, `DAILY_TASK_LIMIT`
+3. **Deploy**. Každý další push do `main` web sám přenasadí.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Slovíčka, příručka a hra fungují bez kódu. Nové úlohy od Claude se generují jen po
+zadání `ACCESS_CODE` (Testy → pole nahoře). Kód se pamatuje v prohlížeči.
 
-## Learn More
+Na Vercelu není trvalý disk, denní limit se proto počítá jen v paměti běžící instance
+a je orientační. Hlavní ochrana je přístupový kód. V Anthropic Console si nastav
+i měsíční limit výdajů.
 
-To learn more about Next.js, take a look at the following resources:
+## Zásoba předgenerovaných úloh
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`data/pool/*.json` je zásoba úloh, ze které se test skládá zdarma, bez volání Claude.
+V repu je prázdná. Naplníš ji lokálně (s běžícím `npm run dev` a vyplněným klíčem):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run pool -- --count 6
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Soubory pak commitni, ať je má i nasazený web.

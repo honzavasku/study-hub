@@ -5,6 +5,8 @@
  *   npm run pool -- --count 6                  # 6 úloh od každého typu (střídá mix a jednotlivé Unity)
  *   npm run pool -- --count 10 --kind reading  # jen Reading
  *   npm run pool -- --url http://localhost:3000
+ *
+ * Když máš v .env.local ACCESS_CODE, spusť přes: node --env-file=.env.local scripts/generate-pool.mjs --count 6
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -35,7 +37,7 @@ for (const kind of kinds) {
     try {
       const res = await fetch(`${base}/api/generate`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-access-code": process.env.ACCESS_CODE ?? "" },
         body: JSON.stringify({ kind, unit, fresh: true, pool: true }),
       });
       const data = await res.json();

@@ -11,6 +11,7 @@ export const K_ACTIVITY = "aj:activity";
 export const K_SETTINGS = "aj:settings";
 export const K_THEME = "aj:theme";
 export const K_SEEN = "aj:seen";
+export const K_ACCESS = "aj:access";
 
 export type SrsState = Record<string, Card>;
 export type Activity = Record<string, { words: number; tests: number }>;
@@ -100,3 +101,8 @@ export const readSeen = () => readLocal(K_SEEN, EMPTY_SEEN);
 export function markSeen(id: string) {
   updateLocal(K_SEEN, EMPTY_SEEN, (prev) => [...prev.filter((x) => x !== id), id].slice(-600));
 }
+
+/** Přístupový kód ke generování (jen když ho server vyžaduje, ACCESS_CODE). */
+export const NO_ACCESS = "";
+export const useAccess = () => useLocal(K_ACCESS, NO_ACCESS);
+export const readAccess = () => readLocal(K_ACCESS, NO_ACCESS);
