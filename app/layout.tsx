@@ -7,8 +7,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "lat
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AJ Hub – příprava na zkoušku z angličtiny",
-  description: "Studijní portál pro 2AJ212 Angličtina pro ekonomická studia 2 (B2): testy, slovíčka, příručka.",
+  title: "VŠE Study Hub – příprava na zkoušky",
+  description: "Procvičování na zkoušky na VŠE: testy ve stylu Moodlu, kartičky a přehledy učiva.",
 };
 
 export const viewport: Viewport = {

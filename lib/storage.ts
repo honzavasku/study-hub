@@ -8,7 +8,7 @@ const cache = new Map<string, { raw: string | null; value: unknown }>();
 function subscribe(cb: () => void) {
   listeners.add(cb);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === null || e.key.startsWith("aj:")) cb();
+    if (e.key === null || e.key.startsWith("aj:") || e.key.startsWith("pm:")) cb();
   };
   window.addEventListener("storage", onStorage);
   return () => {

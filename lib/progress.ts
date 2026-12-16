@@ -14,7 +14,8 @@ export const K_SEEN = "aj:seen";
 export const K_ACCESS = "aj:access";
 
 export type SrsState = Record<string, Card>;
-export type Activity = Record<string, { words: number; tests: number }>;
+/** `pm` = zodpovězené otázky z managementu (drží sérii, ale nemíchá se do statistik angličtiny). */
+export type Activity = Record<string, { words: number; tests: number; pm?: number }>;
 export interface Settings {
   newPerDay: number;
 }
@@ -35,11 +36,18 @@ export function saveResult(r: SavedResult) {
   bumpActivity({ tests: 1 });
 }
 
-export function bumpActivity(delta: { words?: number; tests?: number }) {
+export function bumpActivity(delta: { words?: number; tests?: number; pm?: number }) {
   const key = dayKey(Date.now());
   updateLocal(K_ACTIVITY, EMPTY_ACTIVITY, (prev) => {
     const cur = prev[key] ?? { words: 0, tests: 0 };
-    return { ...prev, [key]: { words: cur.words + (delta.words ?? 0), tests: cur.tests + (delta.tests ?? 0) } };
+    return {
+      ...prev,
+      [key]: {
+        words: cur.words + (delta.words ?? 0),
+        tests: cur.tests + (delta.tests ?? 0),
+        pm: (cur.pm ?? 0) + (delta.pm ?? 0),
+      },
+    };
   });
 }
 
@@ -89,7 +97,8 @@ export function streakOf(activity: Activity, now: number): number {
   let streak = 0;
   let t = now;
   if (!activity[dayKey(t)]) t -= DAY;
-  while (activity[dayKey(t)] && (activity[dayKey(t)].words > 0 || activity[dayKey(t)].tests > 0)) {
+  const worked = (d?: Activity[string]) => !!d && (d.words > 0 || d.tests > 0 || (d.pm ?? 0) > 0);
+  while (worked(activity[dayKey(t)])) {
     streak++;
     t -= DAY;
   }

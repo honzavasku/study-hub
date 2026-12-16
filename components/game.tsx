@@ -166,7 +166,7 @@ export function BossBar({ hp, label }: { hp: number; label?: string }) {
       </div>
       <div className="h-3 overflow-hidden rounded-full bg-surface-2">
         <div
-          className="h-full rounded-full bg-bad"
+          className="boss-fill h-full rounded-full bg-bad"
           style={{ width: `${hp}%`, transition: "width 1.4s cubic-bezier(0.2,0.7,0.2,1)" }}
         />
       </div>

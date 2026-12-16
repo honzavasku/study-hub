@@ -42,6 +42,65 @@
   --shadow: none;
 }
 
+/* Principy managementu: fialová (plochy a postup) a zlatá (detail).
+   Přepisuje se na :root, aby barvu převzalo i pozadí stránky. */
+:root:has([data-subject="pm"]) {
+  --surface-2: #f1eff7;
+  --line: #e6e3ee;
+  --accent: #a594f9;
+  --deep: #2b2168;
+  --pop: #f2bd3d;
+  --brand: #5a43c6;
+  --brand-2: #5a43c6;
+}
+:root[data-theme="dark"]:has([data-subject="pm"]) {
+  --bg: #0d0b17;
+  --surface: #16132a;
+  --surface-2: #221d3d;
+  --ink: #eeecf6;
+  --muted: #ada7cb;
+  --line: #332c5a;
+  --accent: #a594f9;
+  --deep: #231b57;
+  --pop: #f2bd3d;
+  --brand: #bcaeff;
+  --brand-2: #a79fd0;
+}
+
+/* Řádky předmětů na rozcestníku: v klidu neutrální, po najetí se zalijí barvou předmětu. */
+.subject-row {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  overflow: hidden;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.subject-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--subject);
+}
+a.subject-row:hover,
+a.subject-row:focus-visible,
+.subject-row.soon:hover {
+  --ink: #071013;
+  --muted: #1f2b33;
+  background: var(--subject);
+  border-color: var(--subject);
+  color: #071013;
+}
+.subject-row.soon {
+  border-style: dashed;
+}
+
+/* v managementu je boss zlatý, do fialové palety červená nepatří */
+:root:has([data-subject="pm"]) .boss-fill {
+  background: var(--pop);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -108,7 +167,7 @@ body {
 /* tmavě modrá plocha: vnořené prvky si přeberou světlé barvy */
 .card.deep {
   --ink: #ffffff;
-  --muted: #c3e4ec;
+  --muted: color-mix(in oklab, var(--accent) 30%, #fff);
   --surface-2: rgb(255 255 255 / 0.18);
   --bad: #ff5566;
   background: var(--deep);

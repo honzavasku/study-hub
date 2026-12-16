@@ -64,7 +64,7 @@ export function buildMap(srs: SrsState, best: UnitBest, results: SavedResult[]):
         title: "Slovíčka",
         detail: `${Math.min(seen, target)} z ${target} slov`,
         done: seen >= target,
-        href: `/slovicka?unit=${u}&tab=cards`,
+        href: `/aj/slovicka?unit=${u}&tab=cards`,
       },
       {
         id: `${u}-quiz`,
@@ -72,7 +72,7 @@ export function buildMap(srs: SrsState, best: UnitBest, results: SavedResult[]):
         title: "Kvíz",
         detail: quiz > 0 ? `nejlepší ${quiz} %, cíl ${QUIZ_PASS} %` : `cíl ${QUIZ_PASS} %`,
         done: quiz >= QUIZ_PASS,
-        href: `/slovicka?unit=${u}&tab=quiz`,
+        href: `/aj/slovicka?unit=${u}&tab=quiz`,
       },
       {
         id: `${u}-task`,
@@ -80,7 +80,7 @@ export function buildMap(srs: SrsState, best: UnitBest, results: SavedResult[]):
         title: "Úloha z testu",
         detail: top === null ? `${TASK_META[next].label}, cíl ${PASS_PERCENT} %` : `nejlepší ${top} %, cíl ${PASS_PERCENT} %`,
         done: top !== null && top >= PASS_PERCENT,
-        href: `/testy?unit=${u}&start=${next}`,
+        href: `/aj/testy?unit=${u}&start=${next}`,
       },
     ];
     return { info, stops };

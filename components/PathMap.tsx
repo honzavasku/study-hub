@@ -89,7 +89,7 @@ export function PathMap({
             <h2 className="text-base font-semibold">Boss: písemka 25. 1.</h2>
             <p className="text-sm text-muted">{bossNote}</p>
           </div>
-          <Link href="/testy?start=full" className={cx("btn", currentId === "boss" && "btn-pop")}>
+          <Link href="/aj/testy?start=full" className={cx("btn", currentId === "boss" && "btn-pop")}>
             Celý test
           </Link>
         </div>

@@ -1,136 +1,86 @@
 "use client";
 
-import { Flame } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
-import { BadgeIcon, QuestList, bossHp } from "@/components/game";
-import { PathMap } from "@/components/PathMap";
-import { ProgressRing, toneFor } from "@/components/ui";
-import { czDays, dayKey, daysUntil, DAY, EXAM_WRITTEN, startOfDay } from "@/lib/dates";
-import { BADGES, useGame } from "@/lib/game";
-import { percent } from "@/lib/grade";
-import { buildMap, useUnitBest } from "@/lib/map";
-import { readiness, streakOf, useActivity, useResults, useSrs } from "@/lib/progress";
+import type { CSSProperties } from "react";
+import { cx } from "@/components/ui";
+import { czDays, daysUntil, EXAM_WRITTEN } from "@/lib/dates";
+import { pmReadiness, useExamDate, usePmResults } from "@/lib/pm/store";
+import { readiness, useResults } from "@/lib/progress";
 import { useNow } from "@/lib/storage";
-import { PASS_PERCENT } from "@/lib/types";
+import { SUBJECTS, type Subject } from "@/lib/subjects";
 
-export default function MapPage() {
+function inDays(days: number): string {
+  if (days < 0) return "Zkouška je za tebou";
+  return days === 0 ? "Zkouška je dnes" : `Zkouška za ${czDays(days)}`;
+}
+
+export default function HubPage() {
   const now = useNow();
-  const [results] = useResults();
-  const [srs] = useSrs();
-  const [activity] = useActivity();
-  const [game] = useGame();
-  const [best] = useUnitBest();
+  const [ajResults] = useResults();
+  const [pmResults] = usePmResults();
+  const [pmDate] = useExamDate();
 
-  const units = useMemo(() => buildMap(srs, best, results), [srs, best, results]);
-  const ready = useMemo(() => readiness(results), [results]);
-
-  if (now === 0) {
-    return (
-      <div className="space-y-6">
-        <div className="skeleton h-24" />
-        <div className="skeleton h-96" />
-      </div>
-    );
-  }
-
-  const stops = units.flatMap((u) => u.stops.map((s) => ({ ...s, unit: u })));
-  const doneCount = stops.filter((s) => s.done).length;
-  const current = stops.find((s) => !s.done) ?? null;
-  const written = daysUntil(EXAM_WRITTEN, now);
-  const unitsLeft = units.filter((u) => u.stops.some((s) => !s.done)).length;
-  const perUnit = unitsLeft > 0 ? Math.floor(written / unitsLeft) : 0;
-
-  const streak = streakOf(activity, now);
-  const atRisk = streak > 0 && !activity[dayKey(now)];
-  const hoursLeft = Math.max(1, Math.round((startOfDay(now) + DAY - now) / 3_600_000));
-
-  const full = results.filter((r) => r.mode === "full");
-  const bestFull = full.length ? Math.max(...full.map((r) => percent(r.earned, r.max))) : null;
-  const earned = BADGES.filter((b) => game.badges[b.id]);
-
-  const rail = (
-    <>
-      <div className="card">
-        <h2 className="card-head text-base font-semibold">Denní úkoly</h2>
-        <div className="p-5">
-          <QuestList />
-        </div>
-      </div>
-      <div className="card flex items-center gap-4 p-5">
-        <ProgressRing value={ready?.percent ?? 0} size={72} stroke={7} mark={PASS_PERCENT} tone={ready ? toneFor(ready.percent) : "brand"}>
-          <span className="text-sm font-semibold">{ready ? `${ready.percent} %` : "?"}</span>
-        </ProgressRing>
-        <div className="text-sm leading-snug">
-          <p className="font-semibold">Připravenost</p>
-          <p className="mt-0.5 text-muted">
-            {!ready
-              ? "Po prvním testu uvidíš odhad."
-              : ready.percent >= PASS_PERCENT
-                ? "Jsi nad čarou."
-                : `Do 60 % chybí ${PASS_PERCENT - ready.percent}.`}
-          </p>
-        </div>
-      </div>
-      {earned.length > 0 && (
-        <Link href="/pokrok" className="card hover-lift block p-5">
-          <h2 className="text-base font-semibold">
-            Odznaky <span className="font-normal text-muted">{earned.length} z {BADGES.length}</span>
-          </h2>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {earned.slice(-6).map((b) => (
-              <span key={b.id} title={b.name} className="grid size-9 place-items-center rounded-lg bg-brand/12 text-brand">
-                <BadgeIcon id={b.id} className="size-[18px]" />
-              </span>
-            ))}
-          </div>
-        </Link>
-      )}
-    </>
-  );
+  const status: Partial<Record<Subject["id"], { when: string; ready: number | null }>> =
+    now === 0
+      ? {}
+      : {
+          aj: { when: inDays(daysUntil(EXAM_WRITTEN, now)), ready: readiness(ajResults)?.percent ?? null },
+          pm: {
+            when: pmDate ? inDays(daysUntil(new Date(`${pmDate}T09:00:00`), now)) : "Termín zatím nezadaný",
+            ready: pmReadiness(pmResults),
+          },
+        };
 
   return (
-    <div className="mx-auto grid max-w-4xl items-start gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="min-w-0">
-        <div>
-          <h1 className="display text-2xl leading-tight sm:text-3xl">
-            {written > 0 ? `${czDays(written)} do písemky` : written === 0 ? "Dnes je písemka" : "Písemka je za tebou"}
-          </h1>
-          <p className="mt-2 text-muted">
-            Hotovo {doneCount} z {stops.length} zastávek.
-            {written > 0 && perUnit > 0 && ` Stihneš to, když dáš jeden unit za ${czDays(perUnit)}.`}
-          </p>
+    <div>
+      <h1 className="display text-3xl leading-tight sm:text-4xl">Co dneska procvičíš?</h1>
+      <p className="mt-2 text-muted">Ke každému předmětu testy ve stylu Moodlu. Na 60 % se dá natrénovat.</p>
 
-          {atRisk && (
-            <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">
-              <Flame className="mt-0.5 size-4 shrink-0 text-warn" />
-              <span>
-                <b className="font-semibold">Série {czDays(streak)} je v ohrožení.</b> Do půlnoci zbývá asi {hoursLeft} h.
+      <ul className="mt-8 space-y-3">
+        {SUBJECTS.map((s) => {
+          const info = status[s.id];
+          const body = (
+            <>
+              <span className="display w-full text-2xl tabular-nums sm:w-36 sm:shrink-0 sm:text-3xl">
+                {s.code ?? <span className="text-muted" title="Kód předmětu doplníme">—</span>}
               </span>
-            </p>
-          )}
-
-          <details className="card mt-4 p-4 lg:hidden">
-            <summary className="cursor-pointer text-sm font-semibold">Denní úkoly a připravenost</summary>
-            <div className="mt-4 space-y-3">{rail}</div>
-          </details>
-        </div>
-
-        <div className="mt-6">
-          <PathMap
-            units={units}
-            currentId={current?.id ?? "boss"}
-            bossHp={bestFull === null ? 100 : bossHp(bestFull, PASS_PERCENT)}
-            bossNote={
-              bestFull === null
-                ? "Celý test, 30 bodů. Padne, když dáš aspoň 60 %."
-                : `Nejlepší pokus ${bestFull} %. Padne při 60 %.`
-            }
-          />
-        </div>
-      </div>
-
-      <aside className="sticky top-8 hidden space-y-4 lg:block">{rail}</aside>
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-semibold sm:text-lg">{s.name}</span>
+                <span className="block text-sm text-muted">{s.about}</span>
+              </span>
+              {s.href ? (
+                <span className="flex w-full items-center justify-between gap-6 sm:w-auto sm:justify-end">
+                  <span className="text-sm sm:text-right">
+                    <span className="block font-semibold">{info?.when ?? " "}</span>
+                    <span className="block text-muted">
+                      {info?.ready == null ? "Zatím bez testu" : `Připravenost ${info.ready} %`}
+                    </span>
+                  </span>
+                  <ArrowRight className="size-5 shrink-0" />
+                </span>
+              ) : (
+                <span className="text-sm font-semibold text-muted">Chystá se</span>
+              )}
+            </>
+          );
+          const cls = cx("subject-row flex flex-wrap items-center gap-x-6 gap-y-2 py-5 pl-7 pr-5", !s.href && "soon");
+          const style = { "--subject": s.color } as CSSProperties;
+          return (
+            <li key={s.id}>
+              {s.href ? (
+                <Link href={s.href} className={cls} style={style}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={cls} style={style}>
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
