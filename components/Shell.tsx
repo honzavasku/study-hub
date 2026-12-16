@@ -5,7 +5,7 @@ import {
   Flame,
   ClipboardCheck,
   Layers,
-  LayoutDashboard,
+  Map as MapIcon,
   Moon,
   Sun,
   TrendingUp,
@@ -23,7 +23,7 @@ import { LevelCard } from "./game";
 import { cx } from "./ui";
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
-  { href: "/", label: "Přehled", icon: LayoutDashboard },
+  { href: "/", label: "Mapa", icon: MapIcon },
   { href: "/testy", label: "Testy", icon: ClipboardCheck },
   { href: "/slovicka", label: "Slovíčka", icon: Layers },
   { href: "/prirucka", label: "Příručka", icon: BookOpen },

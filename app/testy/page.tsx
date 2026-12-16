@@ -8,7 +8,7 @@ import { Bar, PageHeader, ProgressRing, Segmented, cx, toneFor } from "@/compone
 import { formatPoints, gradeTask, percent } from "@/lib/grade";
 import { rewardTest, useGame } from "@/lib/game";
 import { K_ACCESS, kindAverages, markSeen, readAccess, readSeen, saveResult, useAccess, useResults } from "@/lib/progress";
-import { useLocal, writeLocal } from "@/lib/storage";
+import { readLocal, useLocal, writeLocal } from "@/lib/storage";
 import { formatDuration } from "@/lib/dates";
 import {
   FULL_TEST_POINTS,
@@ -66,7 +66,10 @@ export default function TestyPage() {
         body: JSON.stringify({ kind, unit: forUnit, fresh: forceFresh, exclude: readSeen() }),
       });
       const data = await res.json();
-      if (res.status === 401 && data.code === "access") writeLocal(K_ACCESS, "");
+      if (res.status === 401 && data.code === "access") {
+        writeLocal(K_ACCESS, "");
+        throw new Error(ACCESS_ERROR);
+      }
       if (!res.ok) throw new Error(data.error ?? "Generování selhalo");
       if (typeof data.id === "string") markSeen(data.id);
       setCurrent((prev) =>
@@ -81,20 +84,44 @@ export default function TestyPage() {
     }
   }
 
-  function start(mode: "full" | TaskKind) {
+  const [notice, setNotice] = useState(false);
+
+  function start(mode: "full" | TaskKind, forUnit = unit) {
     const test: TestData = {
       id: crypto.randomUUID().slice(0, 12),
       createdAt: Date.now(),
       mode,
-      unit,
+      unit: forUnit,
       tasks: [],
     };
     setCurrent({ test, answers: {}, startedAt: Date.now(), graded: null });
     setConfirmDiscard(false);
-    for (const k of mode === "full" ? TASK_ORDER : [mode]) void load(test.id, k, unit);
+    for (const k of mode === "full" ? TASK_ORDER : [mode]) void load(test.id, k, forUnit);
   }
 
+  // Odkaz z mapy (?start=wordbank&unit=4): rovnou spustí úlohu, rozdělaný test nepřepíše.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("start");
+    const mode = wanted === "full" ? "full" : TASK_ORDER.find((k) => k === wanted);
+    if (!mode) return;
+    const n = Number(params.get("unit"));
+    const forUnit = UNITS.some((u) => u.unit === n) ? n : null;
+    const timer = setTimeout(() => {
+      window.history.replaceState(null, "", window.location.pathname);
+      const saved = readLocal<Current | null>(K_CURRENT, NO_CURRENT);
+      if (saved && !saved.graded) {
+        setNotice(true);
+        return;
+      }
+      setUnit(forUnit);
+      start(mode, forUnit);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   function discard() {
+    setNotice(false);
     setCurrent(null);
     setPending([]);
     setErrors({});
@@ -107,6 +134,12 @@ export default function TestyPage() {
   }
 
   return (
+    <>
+      {notice && !current.graded && (
+        <p className="mb-4 rounded-xl border border-warn/40 bg-warn/10 px-4 py-3 text-sm">
+          Máš rozdělaný test. Dokonči ho, nebo ho zahoď, a pak pokračuj po mapě.
+        </p>
+      )}
     <Runner
       current={current}
       setCurrent={setCurrent}
@@ -116,8 +149,64 @@ export default function TestyPage() {
       discard={discard}
       confirmDiscard={confirmDiscard}
       setConfirmDiscard={setConfirmDiscard}
-      again={() => start(current.test.mode)}
+      again={() => start(current.test.mode, current.test.unit)}
     />
+    </>
+  );
+}
+
+const ACCESS_ERROR = "access";
+
+function AccessGate({ onDone }: { onDone?: () => void }) {
+  const [, setAccess] = useAccess();
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [checking, setChecking] = useState(false);
+
+  async function submit() {
+    if (!code.trim()) return;
+    setChecking(true);
+    setError("");
+    try {
+      const res = await fetch("/api/access", { method: "POST", headers: { "x-access-code": code.trim() } });
+      if (res.ok) {
+        setAccess(code.trim());
+        onDone?.();
+      } else {
+        setError("Špatný přístupový kód.");
+      }
+    } catch {
+      setError("Server neodpovídá, zkus to znovu.");
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  return (
+    <div className="rounded-xl border border-line bg-surface-2/50 p-4">
+      <p className="text-sm font-semibold">Přístupový kód</p>
+      <p className="mt-0.5 text-sm text-muted">Nové úlohy od Claude vyžadují kód, protože se za ně platí.</p>
+      <form
+        className="mt-3 flex flex-wrap gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
+        }}
+      >
+        <input
+          className="input min-w-[200px] flex-1 !py-2"
+          type="password"
+          autoComplete="off"
+          aria-label="Přístupový kód"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+        />
+        <button className="btn btn-primary" disabled={checking || !code.trim()}>
+          Ověřit
+        </button>
+      </form>
+      {error && <p className="mt-2 text-sm text-bad">{error}</p>}
+    </div>
   );
 }
 
@@ -142,9 +231,6 @@ function Hub({
 }) {
   const [usage, setUsage] = useState<{ used: number; limit: number; pool: Record<string, number>; accessRequired?: boolean } | null>(null);
   const [access, setAccess] = useAccess();
-  const [codeInput, setCodeInput] = useState("");
-  const [codeError, setCodeError] = useState("");
-  const [checking, setChecking] = useState(false);
   useEffect(() => {
     let alive = true;
     fetch("/api/usage")
@@ -155,24 +241,6 @@ function Hub({
       alive = false;
     };
   }, []);
-  async function submitCode() {
-    if (!codeInput.trim()) return;
-    setChecking(true);
-    setCodeError("");
-    try {
-      const res = await fetch("/api/access", { method: "POST", headers: { "x-access-code": codeInput.trim() } });
-      if (res.ok) {
-        setAccess(codeInput.trim());
-        setCodeInput("");
-      } else {
-        setCodeError("Špatný přístupový kód.");
-      }
-    } catch {
-      setCodeError("Server neodpovídá, zkus to znovu.");
-    } finally {
-      setChecking(false);
-    }
-  }
   const needsCode = Boolean(usage?.accessRequired) && !access;
   const poolTotal = usage ? Object.values(usage.pool).reduce((a, b) => a + b, 0) : 0;
   const [game] = useGame();
@@ -183,11 +251,20 @@ function Hub({
 
   return (
     <>
-      <PageHeader eyebrow="Testy generuje Claude a správnost klíče ověřuje druhým průchodem" title="Vyber, co chceš procvičit" />
+      <PageHeader title="Testy" />
 
-      <div className="card fade-up mb-6 p-5 sm:p-6">
-        <p className="eyebrow mb-3">Téma (okruh slovíček)</p>
-        <div className="flex flex-wrap gap-2">
+      {needsCode && (
+        <div className="mb-4">
+          <AccessGate />
+        </div>
+      )}
+
+      <details className="card mb-6 px-5 py-3.5">
+        <summary className="cursor-pointer text-sm font-semibold">
+          {unit === null ? "Mix všech unitů" : `Unit ${unit} · ${UNITS.find((u) => u.unit === unit)?.short}`}
+          <span className="ml-2 font-normal text-muted">změnit téma a zdroj úloh</span>
+        </summary>
+        <div className="mt-4 flex flex-wrap gap-2">
           <button className="chip" data-active={unit === null} onClick={() => setUnit(null)}>
             Mix všeho
           </button>
@@ -197,58 +274,34 @@ function Hub({
             </button>
           ))}
         </div>
-
-        {needsCode && (
-          <div className="mt-5 rounded-xl border border-line bg-surface-2/50 p-4">
-            <p className="text-sm font-semibold">Přístupový kód pro generování</p>
-            <p className="mt-0.5 text-sm text-muted">Úlohy ze zásoby jdou i bez něj. Nové od Claude vyžadují kód, protože se za ně platí.</p>
-            <form
-              className="mt-3 flex flex-wrap gap-2"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void submitCode();
-              }}
-            >
-              <input
-                className="input min-w-[200px] flex-1 !py-2"
-                type="password"
-                autoComplete="off"
-                placeholder="Přístupový kód"
-                value={codeInput}
-                onChange={(e) => setCodeInput(e.target.value)}
-              />
-              <button className="btn btn-primary" disabled={checking || !codeInput.trim()}>
-                Ověřit
-              </button>
-            </form>
-            {codeError && <p className="mt-2 text-sm text-bad">{codeError}</p>}
+        {poolTotal > 0 && (
+          <div className="mt-4">
+            <Segmented
+              value={fresh ? "fresh" : "pool"}
+              onChange={(v) => setFresh(v === "fresh")}
+              options={[
+                { value: "pool", label: "Nejdřív ze zásoby (zdarma)" },
+                { value: "fresh", label: "Vždy nově od Claude" },
+              ]}
+            />
           </div>
         )}
-
-        <p className="eyebrow mb-3 mt-5">Odkud úlohy brát</p>
-        <Segmented
-          value={fresh ? "fresh" : "pool"}
-          onChange={(v) => setFresh(v === "fresh")}
-          options={[
-            { value: "pool", label: "Nejdřív ze zásoby (zdarma)" },
-            { value: "fresh", label: "Vždy nově od Claude" },
-          ]}
-        />
         {usage && (
-          <p className="mt-2 text-sm text-muted">
-            V zásobě {poolTotal} úloh. Dnes nově vygenerováno {usage.used} z {usage.limit}
-            {usage.used >= usage.limit ? " – limit vyčerpán, zbývá jen zásoba." : "."}
+          <p className="mt-3 text-sm text-muted">
+            {poolTotal > 0 && `V zásobě ${poolTotal} úloh. `}
+            Dnes nově vygenerováno {usage.used} z {usage.limit}
+            {usage.used >= usage.limit ? ", limit je vyčerpaný." : "."}
             {usage.accessRequired && access && (
               <>
-                {" "}Kód ověřen.{" "}
+                {" "}
                 <button className="underline" onClick={() => setAccess("")}>
-                  Odhlásit
+                  Zapomenout přístupový kód
                 </button>
               </>
             )}
           </p>
         )}
-      </div>
+      </details>
 
       <button
         onClick={() => start("full")}
@@ -270,7 +323,7 @@ function Hub({
             </p>
           </div>
         </div>
-        <span className="btn btn-primary">
+        <span className="btn btn-pop">
           Do boje <ArrowRight className="size-4" />
         </span>
       </button>
@@ -438,7 +491,7 @@ function Runner({
           </span>
           {confirmDiscard ? (
             <span className="flex items-center gap-2">
-              <button className="btn !bg-bad !text-white" onClick={discard}>
+              <button className="btn !bg-bad !text-bg" onClick={discard}>
                 Opravdu zahodit
               </button>
               <button className="btn" onClick={() => setConfirmDiscard(false)}>
@@ -531,7 +584,9 @@ function Placeholder({
           <p className="text-xs text-muted">{meta.points} b.</p>
         </div>
       </div>
-      {error ? (
+      {error === ACCESS_ERROR ? (
+        <AccessGate onDone={retry} />
+      ) : error ? (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-bad/40 bg-bad/10 p-4 text-sm">
           <AlertTriangle className="size-5 shrink-0 text-bad" />
           <span className="min-w-0 flex-1 font-medium">{error}</span>

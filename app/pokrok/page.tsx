@@ -4,9 +4,10 @@ import { useMemo } from "react";
 import { BadgeGrid, LevelCard } from "@/components/game";
 import { Bar, PageHeader, cx, toneFor } from "@/components/ui";
 import { BADGES, useGame } from "@/lib/game";
-import { formatDuration } from "@/lib/dates";
+import { DAY, dayKey, formatDuration } from "@/lib/dates";
 import { formatPoints, percent } from "@/lib/grade";
-import { kindAverages, useResults, useSrs } from "@/lib/progress";
+import { kindAverages, streakOf, useActivity, useResults, useSrs } from "@/lib/progress";
+import { useNow } from "@/lib/storage";
 import { masteryOf } from "@/lib/srs";
 import { PASS_PERCENT, TASK_META, TASK_ORDER } from "@/lib/types";
 import { UNITS, VOCAB, VOCAB_BY_ID } from "@/lib/vocab";
@@ -45,6 +46,43 @@ function Trend({ points }: { points: number[] }) {
         <circle key={i} cx={x(i)} cy={y(v)} r="4.5" fill="var(--surface)" stroke="var(--brand)" strokeWidth="2.5" />
       ))}
     </svg>
+  );
+}
+
+function StreakCalendar() {
+  const now = useNow();
+  const [activity] = useActivity();
+  if (now === 0) return <div className="skeleton mb-6 h-56" />;
+  const streak = streakOf(activity, now);
+  const days = Array.from({ length: 35 }, (_, i) => {
+    const key = dayKey(now - (34 - i) * DAY);
+    const a = activity[key];
+    const v = a ? a.words + a.tests * 15 : 0;
+    return { key, level: v === 0 ? 0 : v < 10 ? 1 : v < 30 ? 2 : v < 60 ? 3 : 4 };
+  });
+  return (
+    <section className="card mb-6 p-6 sm:p-7">
+      <h2 className="mb-4 text-lg font-semibold">
+        Série <span className="font-normal text-muted">{streak} v řadě</span>
+      </h2>
+      <div
+        className="grid grid-flow-col gap-1.5"
+        style={{ gridTemplateRows: "repeat(7, 1.25rem)", gridAutoColumns: "1.25rem" }}
+        aria-label="Aktivita za posledních 5 týdnů"
+      >
+        {days.map((d) => (
+          <span
+            key={d.key}
+            title={d.key}
+            className="rounded-[4px]"
+            style={{
+              background:
+                d.level === 0 ? "var(--surface-2)" : `color-mix(in oklab, var(--brand) ${[0, 28, 52, 76, 100][d.level]}%, var(--surface-2))`,
+            }}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -96,6 +134,8 @@ export default function PokrokPage() {
         </div>
         <BadgeGrid />
       </section>
+
+      <StreakCalendar />
 
       {results.length === 0 ? (
         <div className="card fade-up p-10 text-center">

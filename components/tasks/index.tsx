@@ -137,9 +137,9 @@ export function ReadingView({ task, answers, setAnswer, result }: TaskViewProps<
                       <span
                         className={cx(
                           "mt-px grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                          isChosen && !result ? "bg-brand text-white" : "bg-surface-2 text-muted",
-                          result && isRight && "bg-ok text-white",
-                          result && isChosen && !isRight && "bg-bad text-white",
+                          isChosen && !result ? "bg-brand text-bg" : "bg-surface-2 text-muted",
+                          result && isRight && "bg-ok text-bg",
+                          result && isChosen && !isRight && "bg-bad text-bg",
                         )}
                       >
                         {result && isRight ? <Check className="size-3.5" /> : result && isChosen ? <X className="size-3.5" /> : letters[oi]}

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Hearts } from "@/components/game";
 import { Bar, PageHeader, ProgressRing, Segmented, cx } from "@/components/ui";
 import { award, rewardCard, rewardQuizAnswer, rewardQuizEnd } from "@/lib/game";
+import { QUIZ_MIN, saveQuizBest } from "@/lib/map";
 import { gradeWord, useSettings, useSrs } from "@/lib/progress";
 import { useNow } from "@/lib/storage";
 import { isDue, masteryOf, type Grade } from "@/lib/srs";
@@ -39,7 +40,25 @@ function UnitChips({ value, onChange }: { value: UnitFilter; onChange: (v: UnitF
 
 export default function SlovickaPage() {
   const [tab, setTab] = useState<Tab>("cards");
+  const [filter, setFilter] = useState<UnitFilter>("all");
+  const [jump, setJump] = useState(0);
   const [srs] = useSrs();
+
+  // Odkaz z mapy (?unit=4&tab=quiz): předvybere unit a záložku.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const unit = Number(params.get("unit"));
+    if (!UNITS.some((u) => u.unit === unit)) return;
+    const next: Tab = params.get("tab") === "quiz" ? "quiz" : "cards";
+    const timer = setTimeout(() => {
+      window.history.replaceState(null, "", window.location.pathname);
+      setFilter(unit);
+      setTab(next);
+      setJump((j) => j + 1);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
   const stats = useMemo(() => {
     let known = 0;
     let learning = 0;
@@ -79,8 +98,8 @@ export default function SlovickaPage() {
         />
       </div>
 
-      {tab === "cards" && <Flashcards />}
-      {tab === "quiz" && <Quiz />}
+      {tab === "cards" && <Flashcards key={jump} filter={filter} setFilter={setFilter} />}
+      {tab === "quiz" && <Quiz key={jump} filter={filter} setFilter={setFilter} />}
       {tab === "list" && <Browse />}
     </>
   );
@@ -90,10 +109,14 @@ export default function SlovickaPage() {
  * Kartičky s rozestupovým opakováním
  * ------------------------------------------------------------------ */
 
-function Flashcards() {
+interface FilterProps {
+  filter: UnitFilter;
+  setFilter: (f: UnitFilter) => void;
+}
+
+function Flashcards({ filter, setFilter }: FilterProps) {
   const [srs] = useSrs();
   const [settings, setSettings] = useSettings();
-  const [filter, setFilter] = useState<UnitFilter>("all");
   const [dir, setDir] = useState<Dir>("cz-en");
   const [session, setSession] = useState<{ queue: string[]; idx: number; total: number; again: number; good: number; xp: number } | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -358,8 +381,7 @@ function buildQuiz(filter: UnitFilter, n: number): Question[] {
   });
 }
 
-function Quiz() {
-  const [filter, setFilter] = useState<UnitFilter>("all");
+function Quiz({ filter, setFilter }: FilterProps) {
   const [count, setCount] = useState(12);
   const [quiz, setQuiz] = useState<{
     qs: Question[];
@@ -487,6 +509,10 @@ function Quiz() {
     const last = quiz.i + 1 >= quiz.qs.length;
     const over = quiz.lives && quiz.hearts <= 0;
     if (last || over) rewardQuizEnd(quiz.score, quiz.i + 1, over);
+    // Zastávka „Kvíz“ na mapě počítá jen dojeté kolo jednoho unitu.
+    if (last && !over && typeof filter === "number" && quiz.qs.length >= QUIZ_MIN) {
+      saveQuizBest(filter, Math.round((quiz.score / quiz.qs.length) * 100));
+    }
     setQuiz((s) => (s ? { ...s, i: s.i + 1, over } : s));
     setHit(false);
     setPicked(null);
