@@ -3,18 +3,19 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* Jeden font (Geist), klidné tvary, výrazné barvy.
-   Modrá = plochy a postup (paleta #071013, #23b5d3, #75abbc, #a2aebb, #dfe0e2).
-   Sytě červená = detail, který rozbíjí monotónnost: logo, hlavní tlačítko, aktuální krok. */
+   Barvy předmětu (angličtina): --accent a --deep (modrá, plochy a postup)
+   a --pop (oranžová, detail: logo, hlavní tlačítko, aktuální krok).
+   Červená a zelená zůstávají jen pro špatně a správně. */
 :root {
-  --bg: #e9f5f9;
-  --surface: #ffffff;
-  --surface-2: #dbeff5;
+  --bg: #fafafa;
+  --surface: #fdfdfd;
+  --surface-2: #f0f1f3;
   --ink: #071013;
-  --muted: #4a626d;
-  --line: #c3e0e9;
+  --muted: #55606a;
+  --line: #e4e6e9;
   --accent: #23b5d3;
   --deep: #0a4a5c;
-  --red: #e60f28;
+  --pop: #ff8a1f;
   --brand: #0d718a;
   --brand-2: #0d718a;
   --ok: #15803d;
@@ -32,7 +33,7 @@
   --line: #1d414d;
   --accent: #23b5d3;
   --deep: #0c3c4b;
-  --red: #e60f28;
+  --pop: #ff8a1f;
   --brand: #3cc6e2;
   --brand-2: #75abbc;
   --ok: #4ade80;
@@ -154,14 +155,14 @@ body {
 .btn-primary:hover:not(:disabled) {
   background: color-mix(in oklab, var(--accent) 86%, var(--ink));
 }
-.btn-red {
-  color: #fff;
+.btn-pop {
+  color: #071013;
   border-color: transparent;
-  background: var(--red);
+  background: var(--pop);
   font-weight: 600;
 }
-.btn-red:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--red) 85%, #000);
+.btn-pop:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--pop) 86%, #000);
 }
 .btn-ghost {
   background: transparent;

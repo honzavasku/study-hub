@@ -16,7 +16,7 @@ function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) 
         <h2 className="text-base font-semibold">
           {unit.info.short} <span className="font-normal">Unit {unit.info.unit}</span>
         </h2>
-        <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-sm font-semibold tabular-nums">
+        <span className="shrink-0 rounded-md bg-[#fafafa] px-2 py-0.5 text-sm font-semibold tabular-nums">
           {done} / {unit.stops.length}
         </span>
       </div>
@@ -46,7 +46,7 @@ function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) 
                     s.done
                       ? "border-transparent bg-[var(--accent)] text-[#071013]"
                       : current
-                        ? "border-[var(--red)] bg-[var(--red)] text-white ring-4 ring-[var(--red)]/20"
+                        ? "border-[var(--pop)] bg-[var(--pop)] text-[#071013] ring-4 ring-[var(--pop)]/25"
                         : "border-line bg-surface-2 text-brand",
                   )}
                 >
@@ -56,7 +56,7 @@ function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) 
                   <span className="block text-sm font-medium">{s.title}</span>
                   <span className="block text-xs text-muted">{s.detail}</span>
                 </span>
-                {current && <span className="btn btn-red shrink-0 !px-3.5 !py-1.5">Hrát</span>}
+                {current && <span className="btn btn-pop shrink-0 !px-3.5 !py-1.5">Hrát</span>}
               </Link>
             </li>
           );
@@ -89,7 +89,7 @@ export function PathMap({
             <h2 className="text-base font-semibold">Boss: písemka 25. 1.</h2>
             <p className="text-sm text-muted">{bossNote}</p>
           </div>
-          <Link href="/testy?start=full" className={cx("btn", currentId === "boss" && "btn-red")}>
+          <Link href="/testy?start=full" className={cx("btn", currentId === "boss" && "btn-pop")}>
             Celý test
           </Link>
         </div>

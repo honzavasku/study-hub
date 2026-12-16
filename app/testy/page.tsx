@@ -308,7 +308,7 @@ function Hub({
         className="card deep hover-lift fade-up group mb-6 flex w-full flex-wrap items-center justify-between gap-6 p-6 text-left sm:p-7"
       >
         <div className="min-w-[260px] flex-1">
-          <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--red)] px-2 py-1 text-xs font-medium text-white">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--pop)] px-2 py-1 text-xs font-medium text-[#071013]">
             <Swords className="size-3.5" /> Boss fight
           </p>
           <h2 className="display text-2xl">Celý test = zkouška nanečisto</h2>
@@ -323,7 +323,7 @@ function Hub({
             </p>
           </div>
         </div>
-        <span className="btn btn-red">
+        <span className="btn btn-pop">
           Do boje <ArrowRight className="size-4" />
         </span>
       </button>

@@ -33,7 +33,7 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3">
-      <span className="grid size-8 place-items-center rounded-lg bg-[var(--red)] text-xs font-semibold text-white">
+      <span className="grid size-8 place-items-center rounded-lg bg-[var(--pop)] text-xs font-semibold text-[#071013]">
         AJ
       </span>
       <span className="leading-tight">
