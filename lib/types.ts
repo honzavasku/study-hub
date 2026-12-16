@@ -1,7 +1,14 @@
-export type TaskKind = "reading" | "wordbank" | "wordformation" | "opencloze" | "definitions";
+/** Úlohy, které umí napsat Claude (písemka, úlohy 1–5). */
+export type GeneratedKind = "reading" | "wordbank" | "wordformation" | "opencloze" | "definitions";
+/** Listening má hotové nahrávky (data/listening*.json) a není součástí boss fightu. */
+export type ListeningKind = "listening" | "listening2";
+export type TaskKind = GeneratedKind | ListeningKind;
+
+export const LISTENING_ORDER: ListeningKind[] = ["listening", "listening2"];
+export const isListening = (k: string): k is ListeningKind => (LISTENING_ORDER as string[]).includes(k);
 
 /** Pořadí úloh jako v Moodlu (Úloha 1–5 reading, pak 6, 7, 8, 9). */
-export const TASK_ORDER: TaskKind[] = ["reading", "wordbank", "wordformation", "opencloze", "definitions"];
+export const TASK_ORDER: GeneratedKind[] = ["reading", "wordbank", "wordformation", "opencloze", "definitions"];
 
 export const TASK_META: Record<
   TaskKind,
@@ -41,6 +48,20 @@ export const TASK_META: Record<
     points: 5,
     minutes: 4,
     blurb: "Věta s mezerou, je dané jen první písmeno slova.",
+  },
+  listening: {
+    label: "Listening 1",
+    short: "Listening 1",
+    points: 12,
+    minutes: 8,
+    blurb: "Nahrávka asi 3 minuty, 12 mezer: nejvýš tři slova nebo číslo.",
+  },
+  listening2: {
+    label: "Listening 2",
+    short: "Listening 2",
+    points: 8,
+    minutes: 8,
+    blurb: "Rozhovor asi 3 minuty, 8 otázek, vždy 3 možnosti a–c.",
   },
 };
 
@@ -101,7 +122,30 @@ export interface DefinitionsTask extends TaskBase {
   items: FillItem[];
 }
 
-export type Task = ReadingTask | WordBankTask | WordFormationTask | OpenClozeTask | DefinitionsTask;
+export interface ListeningTask extends TaskBase {
+  kind: "listening";
+  context: string; // kdo mluví a komu
+  audio: string;
+  script: string;
+  items: FillItem[];
+}
+
+export interface InterviewTask extends TaskBase {
+  kind: "listening2";
+  context: string;
+  audio: string;
+  script: string; // odstavce „Jméno: replika“
+  questions: McQuestion[];
+}
+
+export type Task =
+  | ReadingTask
+  | WordBankTask
+  | WordFormationTask
+  | OpenClozeTask
+  | DefinitionsTask
+  | ListeningTask
+  | InterviewTask;
 
 export interface TestData {
   id: string;

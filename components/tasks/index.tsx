@@ -3,8 +3,9 @@
 import { Check, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { formatPoints } from "@/lib/grade";
-import { TASK_META, type Task, type TaskResult } from "@/lib/types";
+import { TASK_META, type McQuestion, type Task, type TaskResult } from "@/lib/types";
 import { cx } from "../ui";
+import { AudioPlayer } from "./AudioPlayer";
 
 export interface TaskViewProps<T extends Task = Task> {
   task: T;
@@ -92,10 +93,70 @@ function Explanation({ children }: { children: ReactNode }) {
   return <p className="mt-1.5 text-sm leading-snug text-muted">💡 {children}</p>;
 }
 
+/* ---------- otázky s možnostmi a–c (reading, listening 2) ---------- */
+
+function QuestionList({
+  questions,
+  answers,
+  setAnswer,
+  result,
+}: Pick<TaskViewProps, "answers" | "setAnswer" | "result"> & { questions: McQuestion[] }) {
+  const letters = ["a", "b", "c"];
+  return (
+    <ol className="space-y-6">
+      {questions.map((q, qi) => {
+        const chosen = answers[qi];
+        return (
+          <li key={qi}>
+            <p className="mb-2.5 font-semibold leading-snug">
+              {qi + 1}. {q.prompt}
+            </p>
+            <div className="space-y-2">
+              {q.options.map((opt, oi) => {
+                const isChosen = chosen === String(oi);
+                const isRight = q.correct === oi;
+                let tone = "border-line hover:border-brand/50";
+                if (result) {
+                  if (isRight) tone = "border-ok bg-ok/10";
+                  else if (isChosen) tone = "border-bad bg-bad/10";
+                  else tone = "border-line opacity-70";
+                } else if (isChosen) tone = "border-brand bg-brand/10";
+                return (
+                  <button
+                    key={oi}
+                    disabled={!!result}
+                    onClick={() => setAnswer(qi, String(oi))}
+                    className={cx(
+                      "flex w-full items-start gap-3 rounded-xl border-[1.5px] px-3.5 py-2.5 text-left text-[0.93rem] transition",
+                      tone,
+                    )}
+                  >
+                    <span
+                      className={cx(
+                        "mt-px grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold",
+                        isChosen && !result ? "bg-brand text-bg" : "bg-surface-2 text-muted",
+                        result && isRight && "bg-ok text-bg",
+                        result && isChosen && !isRight && "bg-bad text-bg",
+                      )}
+                    >
+                      {result && isRight ? <Check className="size-3.5" /> : result && isChosen ? <X className="size-3.5" /> : letters[oi]}
+                    </span>
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+            {result && <Explanation>{q.explanation}</Explanation>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 /* ---------- 1) READING ---------- */
 
 export function ReadingView({ task, answers, setAnswer, result }: TaskViewProps<Extract<Task, { kind: "reading" }>>) {
-  const letters = ["a", "b", "c"];
   return (
     <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
       <article className="rounded-xl border border-line bg-surface-2/50 p-5 lg:sticky lg:top-24 lg:self-start">
@@ -106,54 +167,7 @@ export function ReadingView({ task, answers, setAnswer, result }: TaskViewProps<
           ))}
         </div>
       </article>
-      <ol className="space-y-6">
-        {task.questions.map((q, qi) => {
-          const chosen = answers[qi];
-          return (
-            <li key={qi}>
-              <p className="mb-2.5 font-semibold leading-snug">
-                {qi + 1}. {q.prompt}
-              </p>
-              <div className="space-y-2">
-                {q.options.map((opt, oi) => {
-                  const isChosen = chosen === String(oi);
-                  const isRight = q.correct === oi;
-                  let tone = "border-line hover:border-brand/50";
-                  if (result) {
-                    if (isRight) tone = "border-ok bg-ok/10";
-                    else if (isChosen) tone = "border-bad bg-bad/10";
-                    else tone = "border-line opacity-70";
-                  } else if (isChosen) tone = "border-brand bg-brand/10";
-                  return (
-                    <button
-                      key={oi}
-                      disabled={!!result}
-                      onClick={() => setAnswer(qi, String(oi))}
-                      className={cx(
-                        "flex w-full items-start gap-3 rounded-xl border-[1.5px] px-3.5 py-2.5 text-left text-[0.93rem] transition",
-                        tone,
-                      )}
-                    >
-                      <span
-                        className={cx(
-                          "mt-px grid size-6 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                          isChosen && !result ? "bg-brand text-bg" : "bg-surface-2 text-muted",
-                          result && isRight && "bg-ok text-bg",
-                          result && isChosen && !isRight && "bg-bad text-bg",
-                        )}
-                      >
-                        {result && isRight ? <Check className="size-3.5" /> : result && isChosen ? <X className="size-3.5" /> : letters[oi]}
-                      </span>
-                      <span>{opt}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              {result && <Explanation>{q.explanation}</Explanation>}
-            </li>
-          );
-        })}
-      </ol>
+      <QuestionList questions={task.questions} answers={answers} setAnswer={setAnswer} result={result} />
     </div>
   );
 }
@@ -284,7 +298,7 @@ export function FillItemsView({
   answers,
   setAnswer,
   result,
-}: TaskViewProps<Extract<Task, { kind: "wordformation" | "definitions" }>>) {
+}: TaskViewProps<Extract<Task, { kind: "wordformation" | "definitions" | "listening" }>>) {
   return (
     <ol className="space-y-5">
       {task.items.map((it, i) => {
@@ -304,7 +318,7 @@ export function FillItemsView({
                     </span>
                   )}
                   <input
-                    className="input w-40 text-center font-semibold"
+                    className={cx("input text-center font-semibold", task.kind === "listening" ? "w-52" : "w-40")}
                     data-state={state}
                     value={answers[i] ?? ""}
                     disabled={!!result}
@@ -384,6 +398,61 @@ export function OpenClozeView({ task, answers, setAnswer, result }: TaskViewProp
   );
 }
 
+/* ---------- LISTENING ---------- */
+
+/** Společný rámec poslechu: kdo mluví, přehrávač a po opravě přepis. */
+function Recording({
+  task,
+  result,
+  children,
+}: {
+  task: Extract<Task, { kind: "listening" | "listening2" }>;
+  result?: TaskResult;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <p className="mb-4 text-[0.95rem] text-muted">{task.context}</p>
+      <div className="mb-6 lg:sticky lg:top-20 lg:z-10">
+        <AudioPlayer key={task.audio} src={task.audio} />
+      </div>
+      {children}
+      {result && (
+        <details className="mt-6 rounded-xl border border-line p-4">
+          <summary className="cursor-pointer text-sm font-semibold">Přepis nahrávky</summary>
+          <div className="mt-3 max-w-[70ch] space-y-3 text-sm leading-relaxed text-muted">
+            {task.script.split(/\n{2,}/).map((p, i) => {
+              const speaker = task.kind === "listening2" ? p.slice(0, p.indexOf(":") + 1) : "";
+              return (
+                <p key={i}>
+                  {speaker && <b className="text-ink">{speaker}</b>}
+                  {p.slice(speaker.length)}
+                </p>
+              );
+            })}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+export function ListeningView(props: TaskViewProps<Extract<Task, { kind: "listening" }>>) {
+  return (
+    <Recording task={props.task} result={props.result}>
+      <FillItemsView {...props} />
+    </Recording>
+  );
+}
+
+export function InterviewView({ task, answers, setAnswer, result }: TaskViewProps<Extract<Task, { kind: "listening2" }>>) {
+  return (
+    <Recording task={task} result={result}>
+      <QuestionList questions={task.questions} answers={answers} setAnswer={setAnswer} result={result} />
+    </Recording>
+  );
+}
+
 /* ---------- rozcestník ---------- */
 
 export function TaskView({ index, ...props }: TaskViewProps & { index: number }) {
@@ -396,6 +465,8 @@ export function TaskView({ index, ...props }: TaskViewProps & { index: number })
       {(task.kind === "wordformation" || task.kind === "definitions") && (
         <FillItemsView {...(props as TaskViewProps<Extract<Task, { kind: "wordformation" | "definitions" }>>)} />
       )}
+      {task.kind === "listening" && <ListeningView {...(props as TaskViewProps<Extract<Task, { kind: "listening" }>>)} />}
+      {task.kind === "listening2" && <InterviewView {...(props as TaskViewProps<Extract<Task, { kind: "listening2" }>>)} />}
       {task.checks.removed + task.checks.alternatives > 0 && !props.result && (
         <p className="mt-5 text-xs text-muted">
           Kontrola klíče: {task.checks.removed > 0 && `${task.checks.removed}× vyřazena sporná položka`}

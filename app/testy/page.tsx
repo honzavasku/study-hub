@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, ArrowRight, CheckCircle2, Headphones, Loader2, RotateCcw, Sparkles, Swords, Timer, Trophy } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { BossBar, bossHp } from "@/components/game";
 import { TaskView } from "@/components/tasks";
 import { Bar, PageHeader, ProgressRing, Segmented, cx, toneFor } from "@/components/ui";
@@ -12,14 +12,19 @@ import { readLocal, useLocal, writeLocal } from "@/lib/storage";
 import { formatDuration } from "@/lib/dates";
 import {
   FULL_TEST_POINTS,
+  isListening,
+  LISTENING_ORDER,
   PASS_PERCENT,
   TASK_META,
   TASK_ORDER,
+  type GeneratedKind,
+  type ListeningKind,
   type Task,
   type TaskKind,
   type TaskResult,
   type TestData,
 } from "@/lib/types";
+import { LISTENING_COUNT, pickListening } from "@/lib/listening";
 import { UNITS } from "@/lib/vocab";
 
 interface Graded {
@@ -52,7 +57,7 @@ export default function TestyPage() {
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [fresh, setFresh] = useState(false);
 
-  async function load(testId: string, kind: TaskKind, forUnit: number | null, forceFresh = fresh) {
+  async function load(testId: string, kind: GeneratedKind, forUnit: number | null, forceFresh = fresh) {
     setPending((p) => [...p.filter((k) => k !== kind), kind]);
     setErrors((e) => {
       const next = { ...e };
@@ -94,8 +99,16 @@ export default function TestyPage() {
       unit: forUnit,
       tasks: [],
     };
-    setCurrent({ test, answers: {}, startedAt: Date.now(), graded: null });
     setConfirmDiscard(false);
+    window.scrollTo({ top: 0 });
+    if (isListening(mode)) {
+      // hotová nahrávka, nic se negeneruje
+      const task = pickListening(mode, readSeen());
+      markSeen(task.id);
+      setCurrent({ test: { ...test, unit: null, tasks: [task] }, answers: {}, startedAt: Date.now(), graded: null });
+      return;
+    }
+    setCurrent({ test, answers: {}, startedAt: Date.now(), graded: null });
     for (const k of mode === "full" ? TASK_ORDER : [mode]) void load(test.id, k, forUnit);
   }
 
@@ -145,7 +158,9 @@ export default function TestyPage() {
       setCurrent={setCurrent}
       pending={pending}
       errors={errors}
-      retry={(k) => void load(current.test.id, k, current.test.unit)}
+      retry={(k) => {
+        if (!isListening(k)) void load(current.test.id, k, current.test.unit);
+      }}
       discard={discard}
       confirmDiscard={confirmDiscard}
       setConfirmDiscard={setConfirmDiscard}
@@ -328,58 +343,88 @@ function Hub({
         </span>
       </button>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {TASK_ORDER.map((kind, i) => {
-          const meta = TASK_META[kind];
-          const avg = avgs[kind];
-          return (
-            <button
-              key={kind}
-              onClick={() => start(kind)}
-              className="card hover-lift fade-up flex flex-col gap-3 p-5 text-left"
-              style={{ animationDelay: `${60 + i * 50}ms` }}
-            >
-              <div className="flex items-center justify-between">
-                <span className="grid size-8 place-items-center rounded-lg bg-[var(--accent)] text-sm font-semibold text-[#071013]">{i + 1}</span>
-                <span className="text-xs font-semibold text-muted">
-                  {meta.points} b. · ~{meta.minutes} min
-                </span>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold">{meta.label}</h3>
-                <p className="mt-1 text-sm text-muted">{meta.blurb}</p>
-              </div>
-              <div className="mt-auto">
-                {avg === null ? (
-                  <p className="text-xs font-semibold text-muted">Zatím nezkoušeno</p>
-                ) : (
-                  <>
-                    <div className="mb-1.5 flex justify-between text-xs font-semibold">
-                      <span className="text-muted">Průměr posledních pokusů</span>
-                      <span>{avg} %</span>
-                    </div>
-                    <Bar value={avg} tone={toneFor(avg)} mark={PASS_PERCENT} />
-                  </>
-                )}
-              </div>
-            </button>
-          );
-        })}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        {TASK_ORDER.map((kind, i) => (
+          <TaskCard
+            key={kind}
+            kind={kind}
+            badge={i + 1}
+            avg={avgs[kind]}
+            empty="Zatím nezkoušeno"
+            delay={60 + i * 50}
+            // 3 karty v první řadě, 2 širší ve druhé
+            className={i < 3 ? "lg:col-span-2" : cx("lg:col-span-3", i === 4 && "sm:col-span-2")}
+            onClick={() => start(kind)}
+          />
+        ))}
+      </div>
 
-        <div className="card-flat flex flex-col gap-3 border-dashed p-5 opacity-80">
-          <div className="flex items-center justify-between">
-            <span className="grid size-9 place-items-center rounded-xl bg-surface-2 text-muted">
-              <Headphones className="size-[18px]" />
-            </span>
-            <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-muted">Brzy</span>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold">Listening</h3>
-            <p className="mt-1 text-sm text-muted">Nahrávka namluvená ElevenLabs. Přidáme po dokončení zbytku.</p>
-          </div>
-        </div>
+      <h2 className="mb-3 mt-7 text-lg font-semibold">Poslech</h2>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {LISTENING_ORDER.map((kind, i) => (
+          <TaskCard
+            key={kind}
+            kind={kind}
+            badge={<Headphones className="size-4" />}
+            avg={avgs[kind]}
+            empty={`${LISTENING_COUNT[kind]} nahrávek, zdarma`}
+            delay={60 + (TASK_ORDER.length + i) * 50}
+            onClick={() => start(kind)}
+          />
+        ))}
       </div>
     </>
+  );
+}
+
+function TaskCard({
+  kind,
+  badge,
+  avg,
+  empty,
+  delay,
+  className,
+  onClick,
+}: {
+  kind: GeneratedKind | ListeningKind;
+  badge: ReactNode;
+  avg: number | null;
+  empty: string;
+  delay: number;
+  className?: string;
+  onClick: () => void;
+}) {
+  const meta = TASK_META[kind];
+  return (
+    <button
+      onClick={onClick}
+      className={cx("card hover-lift fade-up flex flex-col gap-3 p-5 text-left", className)}
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="flex items-center justify-between">
+        <span className="grid size-8 place-items-center rounded-lg bg-[var(--accent)] text-sm font-semibold text-[#071013]">{badge}</span>
+        <span className="text-xs font-semibold text-muted">
+          {meta.points} b. · ~{meta.minutes} min
+        </span>
+      </div>
+      <div>
+        <h3 className="text-lg font-semibold">{meta.label}</h3>
+        <p className="mt-1 text-sm text-muted">{meta.blurb}</p>
+      </div>
+      <div className="mt-auto">
+        {avg === null ? (
+          <p className="text-xs font-semibold text-muted">{empty}</p>
+        ) : (
+          <>
+            <div className="mb-1.5 flex justify-between text-xs font-semibold">
+              <span className="text-muted">Průměr posledních pokusů</span>
+              <span>{avg} %</span>
+            </div>
+            <Bar value={avg} tone={toneFor(avg)} mark={PASS_PERCENT} />
+          </>
+        )}
+      </div>
+    </button>
   );
 }
 
@@ -473,7 +518,9 @@ function Runner({
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">
               {test.mode === "full" ? "Celý test" : TASK_META[test.mode].label}
-              <span className="font-medium text-muted"> · {test.unit ? `Unit ${test.unit}` : "Mix"}</span>
+              <span className="font-medium text-muted">
+                {" "}· {isListening(test.mode) ? test.tasks[0]?.title : test.unit ? `Unit ${test.unit}` : "Mix"}
+              </span>
             </p>
             {!graded && (
               <div className="mt-1.5 flex items-center gap-3">

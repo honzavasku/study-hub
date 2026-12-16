@@ -9,7 +9,7 @@ import { formatPoints, percent } from "@/lib/grade";
 import { kindAverages, streakOf, useActivity, useResults, useSrs } from "@/lib/progress";
 import { useNow } from "@/lib/storage";
 import { masteryOf } from "@/lib/srs";
-import { PASS_PERCENT, TASK_META, TASK_ORDER } from "@/lib/types";
+import { LISTENING_ORDER, PASS_PERCENT, TASK_META, TASK_ORDER } from "@/lib/types";
 import { UNITS, VOCAB, VOCAB_BY_ID } from "@/lib/vocab";
 
 function Trend({ points }: { points: number[] }) {
@@ -166,7 +166,7 @@ export default function PokrokPage() {
             <section className="card fade-up p-6 sm:p-7">
               <h2 className="mb-5 text-lg font-semibold">Průměr podle částí</h2>
               <div className="space-y-4">
-                {TASK_ORDER.map((k) => {
+                {[...TASK_ORDER, ...LISTENING_ORDER].map((k) => {
                   const a = avgs[k];
                   return (
                     <div key={k}>

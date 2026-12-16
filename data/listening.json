@@ -1,0 +1,595 @@
+[
+  {
+    "id": "listening-1",
+    "title": "Summer internship",
+    "topic": "Induction talk",
+    "voice": "Xb7hH8MSUJpSbSDYk0k2",
+    "context": "You will hear the training coordinator at Harbourline Logistics talking to a group of new summer interns.",
+    "script": "Good morning, everyone, and welcome to Harbourline Logistics. My name's Priya Nandra and I'm the training coordinator here, so I'll be your main point of contact over the summer. We had more than three hundred applications this year, and from those we offered places to eighteen of you, so you should feel very pleased with yourselves.\n\nYour placement lasts ten weeks altogether. The first week is a general introduction, and after that you'll spend three weeks in each of three departments. Everyone starts in a different place, but by the end you'll all have worked in customer service, in operations and in finance.\n\nEach of you will also be given a mentor. That isn't your line manager. It's someone who joined us through this programme a few years ago, and you can ask them anything you might not want to ask your boss. Try to meet your mentor at least once a fortnight.\n\nNow, the project. Before you leave, every intern has to complete a small piece of research. This year the theme is reducing packaging waste, which is something our clients raise with us more and more. You'll work in teams of three, and in your final week you'll present your recommendations to the board of directors. I know that sounds frightening, but they're usually very supportive.\n\nA few practical points. Our normal office hours are nine to half past five, but in your first week please arrive at quarter to nine, so that we can start promptly. You don't need to wear a suit. Smart casual is fine. However, if you're visiting the warehouse, you must wear safety boots. We'll lend you those, together with a high-visibility jacket.\n\nYou'll get your security pass this morning. Please wear it at all times, and if you lose it, tell reception immediately rather than waiting until the next day.\n\nAs for money, salaries are paid on the twenty-fifth of each month. If you haven't sent us your bank details yet, please do that by Friday, otherwise your first payment will be delayed. You can also claim back the cost of your travel on public transport, but you'll need to keep your receipts.\n\nLunch isn't provided, but there's a staff canteen on the second floor where the food is subsidised, and today, as it's your first day, lunch is on us.\n\nFinally, this afternoon at two o'clock you'll be taken on a tour of the distribution centre, and after that there's a short session on data protection. It may not be the most exciting hour of your life, but it's compulsory, and you can't be given access to our computer system until you've done it.\n\nRight. Any questions before I hand out those passes?",
+    "items": [
+      {
+        "before": "This year Harbourline has offered internships to",
+        "after": "people.",
+        "answers": [
+          "18",
+          "eighteen"
+        ],
+        "explanation": "V nahrávce: „We had more than three hundred applications this year, and from those we offered places to eighteen of you, so you should feel very pleased with yourselves.“"
+      },
+      {
+        "before": "The placement will last a total of",
+        "after": "weeks.",
+        "answers": [
+          "ten",
+          "10"
+        ],
+        "explanation": "V nahrávce: „Your placement lasts ten weeks altogether.“"
+      },
+      {
+        "before": "Each intern will work in customer service, operations and",
+        "after": ".",
+        "answers": [
+          "finance"
+        ],
+        "explanation": "V nahrávce: „Everyone starts in a different place, but by the end you'll all have worked in customer service, in operations and in finance.“"
+      },
+      {
+        "before": "Interns should try to meet their mentor at least once",
+        "after": ".",
+        "answers": [
+          "a fortnight",
+          "fortnight",
+          "per fortnight",
+          "every fortnight"
+        ],
+        "explanation": "V nahrávce: „Try to meet your mentor at least once a fortnight.“"
+      },
+      {
+        "before": "This year the research project is about reducing",
+        "after": ".",
+        "answers": [
+          "packaging waste"
+        ],
+        "explanation": "V nahrávce: „This year the theme is reducing packaging waste, which is something our clients raise with us more and more.“"
+      },
+      {
+        "before": "In the final week, teams will present their ideas to the",
+        "after": ".",
+        "answers": [
+          "board of directors",
+          "board",
+          "directors"
+        ],
+        "explanation": "V nahrávce: „You'll work in teams of three, and in your final week you'll present your recommendations to the board of directors.“"
+      },
+      {
+        "before": "During the first week, interns should arrive at",
+        "after": ".",
+        "answers": [
+          "quarter to nine",
+          "a quarter to nine",
+          "8.45",
+          "8:45",
+          "08:45",
+          "8.45 am",
+          "quarter to 9",
+          "a quarter to 9"
+        ],
+        "explanation": "V nahrávce: „Our normal office hours are nine to half past five, but in your first week please arrive at quarter to nine, so that we can start promptly.“"
+      },
+      {
+        "before": "Anyone visiting the warehouse has to wear",
+        "after": ".",
+        "answers": [
+          "safety boots"
+        ],
+        "explanation": "V nahrávce: „However, if you're visiting the warehouse, you must wear safety boots.“"
+      },
+      {
+        "before": "Anyone who loses a security pass should inform",
+        "after": "at once.",
+        "answers": [
+          "reception"
+        ],
+        "explanation": "V nahrávce: „Please wear it at all times, and if you lose it, tell reception immediately rather than waiting until the next day.“"
+      },
+      {
+        "before": "Interns must send in their",
+        "after": "by Friday to be paid on time.",
+        "answers": [
+          "bank details"
+        ],
+        "explanation": "V nahrávce: „If you haven't sent us your bank details yet, please do that by Friday, otherwise your first payment will be delayed.“"
+      },
+      {
+        "before": "To get travel costs back, interns need to keep their",
+        "after": ".",
+        "answers": [
+          "receipts",
+          "travel receipts"
+        ],
+        "explanation": "V nahrávce: „You can also claim back the cost of your travel on public transport, but you'll need to keep your receipts.“"
+      },
+      {
+        "before": "Nobody can use the computer system before attending a session on",
+        "after": ".",
+        "answers": [
+          "data protection"
+        ],
+        "explanation": "V nahrávce: „Finally, this afternoon at two o'clock you'll be taken on a tour of the distribution centre, and after that there's a short session on data protection.“"
+      }
+    ]
+  },
+  {
+    "id": "listening-2",
+    "title": "Trade fair briefing",
+    "topic": "Marketing and sales",
+    "voice": "onwK4e9ZLuTAKqWW03F9",
+    "context": "You will hear the marketing manager of Corven Kitchen Equipment briefing staff who are going to work at a trade fair.",
+    "script": "Right, can I have your attention, please? Thanks for coming in early. For those who don't know me, I'm Martin Hale, the marketing manager here at Corven Kitchen Equipment, and I want to run through the arrangements for next month's trade fair in Birmingham.\n\nThe fair runs for four days, from the sixth to the ninth of March. Last year we only attended for two of them and we missed a lot of business, so this time we're staying until the very end. Around fifteen thousand visitors are expected, and most of them are buyers from hotels and restaurant chains.\n\nOur stand is number B forty-two. It's much better than last year's spot, because it's right next to the main entrance, so people will walk past us as soon as they arrive. The organisers charged us more for it, but I think it's worth every penny.\n\nWhat are we showing? You might expect the new dishwasher, but that won't be ready until the summer. Instead, the star of the stand will be our induction oven, which uses about a third less energy than the old model. We'll have a chef cooking on it twice a day, at eleven and at three, and that usually draws a crowd.\n\nNow, your duties. Each of you will work a five-hour shift. While you're on the stand, please don't sit looking at your phone. Greet people, ask what their business does, and only then start talking about our products. The most important thing is to collect contact details. We've stopped using paper forms, so you'll scan each visitor's badge with a tablet and add a short note about what they're interested in.\n\nIf somebody asks about discounts, don't promise anything yourself. Pass them on to our sales director, Fiona, who'll be with us on the first two days. After that, it'll be me.\n\nAs for dress, we'd like everyone to wear a dark blue polo shirt with the company logo. I'll give those out next week, so send me your size by email. And please wear comfortable shoes, because you'll be standing for hours.\n\nTravel and accommodation. We've booked rooms at the Station Hotel, which is a ten-minute walk from the exhibition centre. Please travel by train rather than driving, because parking there is extremely expensive. Keep your tickets and hand in your expense claims within two weeks of getting back.\n\nOne last thing. On the second evening we're hosting a dinner for our key distributors. It isn't compulsory, but I'd very much like to see you there. Our target for the fair is two hundred new sales leads. We managed a hundred and thirty last year, so I'm sure we can do it.",
+    "items": [
+      {
+        "before": "This year Corven will attend the trade fair for",
+        "after": "days.",
+        "answers": [
+          "four",
+          "4",
+          "all four"
+        ],
+        "explanation": "V nahrávce: „The fair runs for four days, from the sixth to the ninth of March.“"
+      },
+      {
+        "before": "Corven's stand is next to the",
+        "after": ".",
+        "answers": [
+          "main entrance"
+        ],
+        "explanation": "V nahrávce: „It's much better than last year's spot, because it's right next to the main entrance, so people will walk past us as soon as they arrive.“"
+      },
+      {
+        "before": "The main product on display will be an",
+        "after": ".",
+        "answers": [
+          "induction oven"
+        ],
+        "explanation": "V nahrávce: „Instead, the star of the stand will be our induction oven, which uses about a third less energy than the old model.“"
+      },
+      {
+        "before": "This product uses about",
+        "after": "less energy than the previous model.",
+        "answers": [
+          "a third",
+          "one third",
+          "third",
+          "1/3",
+          "a 3rd",
+          "one 3rd"
+        ],
+        "explanation": "V nahrávce: „Instead, the star of the stand will be our induction oven, which uses about a third less energy than the old model.“"
+      },
+      {
+        "before": "Twice a day there will be a cooking demonstration by a",
+        "after": ".",
+        "answers": [
+          "chef"
+        ],
+        "explanation": "V nahrávce: „We'll have a chef cooking on it twice a day, at eleven and at three, and that usually draws a crowd.“"
+      },
+      {
+        "before": "Each member of staff will work a shift lasting",
+        "after": "hours.",
+        "answers": [
+          "five",
+          "5"
+        ],
+        "explanation": "V nahrávce: „Each of you will work a five-hour shift.“"
+      },
+      {
+        "before": "Visitors' details will be recorded using a",
+        "after": ".",
+        "answers": [
+          "tablet"
+        ],
+        "explanation": "V nahrávce: „We've stopped using paper forms, so you'll scan each visitor's badge with a tablet and add a short note about what they're interested in.“"
+      },
+      {
+        "before": "Questions about discounts should be passed to the",
+        "after": ".",
+        "answers": [
+          "sales director",
+          "sales director Fiona",
+          "Fiona"
+        ],
+        "explanation": "V nahrávce: „Pass them on to our sales director, Fiona, who'll be with us on the first two days.“"
+      },
+      {
+        "before": "Everyone should wear a dark blue",
+        "after": "with the company logo.",
+        "answers": [
+          "polo shirt"
+        ],
+        "explanation": "V nahrávce: „As for dress, we'd like everyone to wear a dark blue polo shirt with the company logo.“"
+      },
+      {
+        "before": "The team will stay at the",
+        "after": ".",
+        "answers": [
+          "Station Hotel"
+        ],
+        "explanation": "V nahrávce: „We've booked rooms at the Station Hotel, which is a ten-minute walk from the exhibition centre.“"
+      },
+      {
+        "before": "Staff should take the train because",
+        "after": "at the exhibition centre is very expensive.",
+        "answers": [
+          "parking",
+          "car parking"
+        ],
+        "explanation": "V nahrávce: „Please travel by train rather than driving, because parking there is extremely expensive.“"
+      },
+      {
+        "before": "This year's target is",
+        "after": "new sales leads.",
+        "answers": [
+          "200",
+          "two hundred"
+        ],
+        "explanation": "V nahrávce: „Our target for the fair is two hundred new sales leads.“"
+      }
+    ]
+  },
+  {
+    "id": "listening-3",
+    "title": "Office relocation",
+    "topic": "Workplace changes",
+    "voice": "pFZP5JQG7iQjIQuC4Bku",
+    "context": "You will hear the facilities manager at Ashdown Mutual telling employees about a move to a new office.",
+    "script": "Good afternoon. I know a lot of you have been hearing rumours, so I'm glad we can finally give you the facts. I'm Helen Marsh, the facilities manager at Ashdown Mutual, and I've been asked to explain our move to the new building.\n\nAs most of you know, the lease on this office ends in December. We did consider renewing it, but the owners wanted to put the rent up by thirty per cent, and frankly, the building is no longer suitable. So we're moving to Quayside House, near the river. It's only a fifteen-minute walk from here, and it's right opposite the central bus station, which should make life easier for many of you.\n\nThe move will take place over the last weekend in October. The finance team will go first, on the Friday afternoon, because they need to be working normally before the end of the month. Everybody else will follow on the Saturday. You won't be expected to carry any furniture. All we ask is that you pack your personal belongings into the crates we'll give you, and label each one with your staff number. Please don't write your name on them.\n\nNow, what's different? The biggest change is that hardly anyone will have a desk of their own. We're introducing hot-desking, so you'll book a desk through an app, ideally the day before. To make up for that, everyone gets a personal locker, and there'll be plenty of quiet rooms for phone calls and concentrated work.\n\nI'm often asked about parking. I'm afraid there are only twelve spaces, and they'll be reserved for visitors and disabled staff. On the other hand, there's secure storage for eighty bicycles, as well as showers on the ground floor.\n\nThere won't be a canteen. Instead, there's a café on the top floor with a lovely terrace, and you'll get a ten per cent discount there if you show your staff card.\n\nBefore the move, we also need to reduce the amount of paper we hold. We're aiming to throw away or scan about half of it. Please don't just put documents in the bin. Anything containing customer information must go into the blue containers, so that it can be shredded securely.\n\nIf you'd like to see the new place for yourselves, we're organising tours every Wednesday in September. Numbers are limited, so sign up with your team leader. And if you have any concerns, there's a page on the intranet where you can post questions, and I promise to answer them within three working days.",
+    "items": [
+      {
+        "before": "The owners of the present office wanted to increase the rent by",
+        "after": "per cent.",
+        "answers": [
+          "30",
+          "thirty",
+          "30%"
+        ],
+        "explanation": "V nahrávce: „We did consider renewing it, but the owners wanted to put the rent up by thirty per cent, and frankly, the building is no longer suitable.“"
+      },
+      {
+        "before": "The new building is opposite the central",
+        "after": ".",
+        "answers": [
+          "bus station"
+        ],
+        "explanation": "V nahrávce: „It's only a fifteen-minute walk from here, and it's right opposite the central bus station, which should make life easier for many of you.“"
+      },
+      {
+        "before": "The first people to move will be the",
+        "after": "team.",
+        "answers": [
+          "finance"
+        ],
+        "explanation": "V nahrávce: „The finance team will go first, on the Friday afternoon, because they need to be working normally before the end of the month.“"
+      },
+      {
+        "before": "Each crate should be labelled with the employee's",
+        "after": ".",
+        "answers": [
+          "staff number"
+        ],
+        "explanation": "V nahrávce: „All we ask is that you pack your personal belongings into the crates we'll give you, and label each one with your staff number.“"
+      },
+      {
+        "before": "Most employees will no longer have their own desk because the company is introducing",
+        "after": ".",
+        "answers": [
+          "hot-desking",
+          "hot desking",
+          "hotdesking"
+        ],
+        "explanation": "V nahrávce: „We're introducing hot-desking, so you'll book a desk through an app, ideally the day before.“"
+      },
+      {
+        "before": "Desks should be booked using an",
+        "after": ".",
+        "answers": [
+          "app"
+        ],
+        "explanation": "V nahrávce: „We're introducing hot-desking, so you'll book a desk through an app, ideally the day before.“"
+      },
+      {
+        "before": "Every employee will be given a personal",
+        "after": ".",
+        "answers": [
+          "locker"
+        ],
+        "explanation": "V nahrávce: „To make up for that, everyone gets a personal locker, and there'll be plenty of quiet rooms for phone calls and concentrated work.“"
+      },
+      {
+        "before": "The new building has secure storage for eighty",
+        "after": ".",
+        "answers": [
+          "bicycles",
+          "bikes"
+        ],
+        "explanation": "V nahrávce: „On the other hand, there's secure storage for eighty bicycles, as well as showers on the ground floor.“"
+      },
+      {
+        "before": "Staff will get a discount at the",
+        "after": "on the top floor.",
+        "answers": [
+          "café",
+          "cafe"
+        ],
+        "explanation": "V nahrávce: „Instead, there's a café on the top floor with a lovely terrace, and you'll get a ten per cent discount there if you show your staff card.“"
+      },
+      {
+        "before": "Papers containing customer information must be put in the",
+        "after": ".",
+        "answers": [
+          "blue containers"
+        ],
+        "explanation": "V nahrávce: „Anything containing customer information must go into the blue containers, so that it can be shredded securely.“"
+      },
+      {
+        "before": "Tours of the new office will take place every",
+        "after": "in September.",
+        "answers": [
+          "Wednesday"
+        ],
+        "explanation": "V nahrávce: „If you'd like to see the new place for yourselves, we're organising tours every Wednesday in September.“"
+      },
+      {
+        "before": "Anyone who wants to join a tour should sign up with their",
+        "after": ".",
+        "answers": [
+          "team leader"
+        ],
+        "explanation": "V nahrávce: „Numbers are limited, so sign up with your team leader.“"
+      }
+    ]
+  },
+  {
+    "id": "listening-4",
+    "title": "Franchise open day",
+    "topic": "Starting a business",
+    "voice": "JBFqnCBsd6RMkjVDRZzb",
+    "context": "You will hear the franchise director of Bean and Barrow, a company selling coffee from carts, talking to people interested in buying a franchise.",
+    "script": "Hello, and it's good to see so many of you here on a Saturday. My name is Owen Pritchard and I'm the franchise director at Bean and Barrow. I'd like to give you an honest picture of what running one of our coffee carts involves, so that you can decide whether it's right for you.\n\nFirst, a little history. The business was started eight years ago by two friends who sold coffee from a converted delivery bicycle at a weekend market. Today we have ninety-four franchisees across the country, and we're looking to add another twenty next year, mainly in the north.\n\nWhy do people choose us rather than opening an independent coffee shop? The main reason is cost. You don't pay high rents, because you trade from a cart at stations, business parks and outdoor events. The initial investment is eighteen thousand pounds. That covers the cart itself, the coffee machine, your first delivery of stock and a training course lasting two weeks at our headquarters in Leeds.\n\nOn top of that, there's a monthly fee. It used to be calculated as a percentage of your sales, but many people found that complicated, so it's now a fixed amount of three hundred and fifty pounds. In return, you get marketing support and help with your accounts.\n\nWhat do we expect from you? Surprisingly, experience in catering isn't necessary. We can teach you to make excellent coffee. What we can't teach is enthusiasm, and the people who succeed are the ones who really enjoy talking to customers. You'll also need a clean driving licence, since you'll be transporting the cart in a van.\n\nI should warn you about the difficulties. The hours are long, and the biggest challenge for most new franchisees is the weather. Sales can fall sharply in January and February, so you should put some money aside during the summer.\n\nAs for the next steps: if you're interested, fill in the application form you'll find in your folder. We'll then invite you to an interview, and if that goes well, you'll spend a day working alongside an existing franchisee. Only after that will we ask you to sign anything. The contract runs for five years.\n\nMost people start to make a profit after about nine months, although I can't guarantee that. If you need to borrow money, we have an arrangement with a bank that offers our franchisees loans at a reduced rate of interest.\n\nWe'll break for coffee now, naturally, and then you can put your questions to three of our current franchisees.",
+    "items": [
+      {
+        "before": "The founders first sold coffee from a converted",
+        "after": "at a market.",
+        "answers": [
+          "delivery bicycle",
+          "bicycle"
+        ],
+        "explanation": "V nahrávce: „The business was started eight years ago by two friends who sold coffee from a converted delivery bicycle at a weekend market.“"
+      },
+      {
+        "before": "At present the company has",
+        "after": "franchisees.",
+        "answers": [
+          "94",
+          "ninety-four",
+          "ninety four"
+        ],
+        "explanation": "V nahrávce: „Today we have ninety-four franchisees across the country, and we're looking to add another twenty next year, mainly in the north.“"
+      },
+      {
+        "before": "Most of next year's new franchises will be in",
+        "after": ".",
+        "answers": [
+          "the north",
+          "north"
+        ],
+        "explanation": "V nahrávce: „Today we have ninety-four franchisees across the country, and we're looking to add another twenty next year, mainly in the north.“"
+      },
+      {
+        "before": "The initial investment required is £",
+        "after": ".",
+        "answers": [
+          "18,000",
+          "18000",
+          "18 000",
+          "eighteen thousand"
+        ],
+        "explanation": "V nahrávce: „The initial investment is eighteen thousand pounds.“"
+      },
+      {
+        "before": "The training course in Leeds lasts",
+        "after": ".",
+        "answers": [
+          "two weeks",
+          "2 weeks"
+        ],
+        "explanation": "V nahrávce: „That covers the cart itself, the coffee machine, your first delivery of stock and a training course lasting two weeks at our headquarters in Leeds.“"
+      },
+      {
+        "before": "Franchisees now pay a fixed monthly fee of £",
+        "after": ".",
+        "answers": [
+          "350",
+          "three hundred and fifty",
+          "three hundred fifty"
+        ],
+        "explanation": "V nahrávce: „It used to be calculated as a percentage of your sales, but many people found that complicated, so it's now a fixed amount of three hundred and fifty pounds.“"
+      },
+      {
+        "before": "According to the speaker, one thing the company cannot teach is",
+        "after": ".",
+        "answers": [
+          "enthusiasm"
+        ],
+        "explanation": "V nahrávce: „What we can't teach is enthusiasm, and the people who succeed are the ones who really enjoy talking to customers.“"
+      },
+      {
+        "before": "Applicants must have a clean",
+        "after": ".",
+        "answers": [
+          "driving licence",
+          "driving license"
+        ],
+        "explanation": "V nahrávce: „You'll also need a clean driving licence, since you'll be transporting the cart in a van.“"
+      },
+      {
+        "before": "For most new franchisees, the biggest challenge is the",
+        "after": ".",
+        "answers": [
+          "weather"
+        ],
+        "explanation": "V nahrávce: „The hours are long, and the biggest challenge for most new franchisees is the weather.“"
+      },
+      {
+        "before": "Before signing anything, candidates spend a day with an",
+        "after": ".",
+        "answers": [
+          "existing franchisee",
+          "existing franchise holder"
+        ],
+        "explanation": "V nahrávce: „We'll then invite you to an interview, and if that goes well, you'll spend a day working alongside an existing franchisee.“"
+      },
+      {
+        "before": "The contract lasts for",
+        "after": "years.",
+        "answers": [
+          "five",
+          "5"
+        ],
+        "explanation": "V nahrávce: „The contract runs for five years.“"
+      },
+      {
+        "before": "Franchisees can borrow from a bank at a reduced",
+        "after": ".",
+        "answers": [
+          "rate of interest",
+          "interest rate",
+          "rate"
+        ],
+        "explanation": "V nahrávce: „If you need to borrow money, we have an arrangement with a bank that offers our franchisees loans at a reduced rate of interest.“"
+      }
+    ]
+  },
+  {
+    "id": "listening-5",
+    "title": "Flexible working",
+    "topic": "Human resources",
+    "voice": "Xb7hH8MSUJpSbSDYk0k2",
+    "context": "You will hear the head of human resources at Lumen Software explaining a new flexible working policy to employees.",
+    "script": "Morning, everyone. Thank you for joining, both those in the room and those online. I'm Rachel Okafor, head of human resources at Lumen Software, and today I'm going to take you through our new flexible working policy, which comes into force on the first of April.\n\nLet me start with why we're doing this. In last autumn's staff survey, the thing you complained about most wasn't pay. It was commuting. Many of you spend well over an hour each way getting to work. We've also lost some excellent people to competitors who offer more freedom, and replacing them is costly.\n\nSo here are the main points. From April, you'll be able to work from home up to three days a week. We originally suggested two, but after listening to your representatives, we increased it. There is one condition: every team must choose one day when all its members are in the office together. Most teams have gone for Tuesday, but that's for you to decide with your manager.\n\nWe're also introducing core hours. Everyone must be available between ten and three. Outside that time, you can start and finish when it suits you, as long as you complete your thirty-seven hours a week.\n\nWho's eligible? All permanent employees who have completed their probation period. New starters need to spend those first months mainly in the office, because it's the best way to learn how we do things.\n\nWhat about equipment? The company will provide you with a laptop and a headset. If you need a proper office chair at home, you can claim up to two hundred pounds towards it. We won't, however, pay for your internet connection.\n\nA word about security. You mustn't use public wi-fi for company work unless you're connected through our VPN. And please lock your screen whenever you leave your computer, even in your own kitchen.\n\nManagers, I need your help here. People shouldn't be judged on how many hours they're seen at their desks, but on their results. We'll be running workshops for all managers in March to help you with this.\n\nWe'll review the policy after six months, and we'll ask for your feedback again. If something isn't working, we'll change it.\n\nTo apply, you don't need to write a long letter. Just complete the online form on the HR portal and send it to your line manager, who has to reply within fourteen days. Now, what would you like to ask?",
+    "items": [
+      {
+        "before": "The new policy comes into force on",
+        "after": ".",
+        "answers": [
+          "1 April",
+          "the first of April",
+          "first of April",
+          "April 1",
+          "1st April",
+          "April 1st",
+          "April the first",
+          "1st of April",
+          "the 1st of April"
+        ],
+        "explanation": "V nahrávce: „I'm Rachel Okafor, head of human resources at Lumen Software, and today I'm going to take you through our new flexible working policy, which comes into force on the first of April.“"
+      },
+      {
+        "before": "In the staff survey, employees complained most about",
+        "after": ".",
+        "answers": [
+          "commuting"
+        ],
+        "explanation": "V nahrávce: „It was commuting.“"
+      },
+      {
+        "before": "Employees will be able to work from home for up to",
+        "after": "days a week.",
+        "answers": [
+          "three",
+          "3"
+        ],
+        "explanation": "V nahrávce: „From April, you'll be able to work from home up to three days a week.“"
+      },
+      {
+        "before": "The day most teams have chosen to be in the office together is",
+        "after": ".",
+        "answers": [
+          "Tuesday"
+        ],
+        "explanation": "V nahrávce: „Most teams have gone for Tuesday, but that's for you to decide with your manager.“"
+      },
+      {
+        "before": "All staff must be available from ten until",
+        "after": ".",
+        "answers": [
+          "three",
+          "3",
+          "3 pm",
+          "15:00"
+        ],
+        "explanation": "V nahrávce: „Everyone must be available between ten and three.“"
+      },
+      {
+        "before": "To be eligible, permanent employees must have finished their",
+        "after": ".",
+        "answers": [
+          "probation period",
+          "probation"
+        ],
+        "explanation": "V nahrávce: „All permanent employees who have completed their probation period.“"
+      },
+      {
+        "before": "The company will give each person a laptop and a",
+        "after": ".",
+        "answers": [
+          "headset"
+        ],
+        "explanation": "V nahrávce: „The company will provide you with a laptop and a headset.“"
+      },
+      {
+        "before": "Staff can claim up to £",
+        "after": "for an office chair.",
+        "answers": [
+          "200",
+          "two hundred"
+        ],
+        "explanation": "V nahrávce: „If you need a proper office chair at home, you can claim up to two hundred pounds towards it.“"
+      },
+      {
+        "before": "Public wi-fi may only be used together with the company's",
+        "after": ".",
+        "answers": [
+          "VPN"
+        ],
+        "explanation": "V nahrávce: „You mustn't use public wi-fi for company work unless you're connected through our VPN.“"
+      },
+      {
+        "before": "Managers should judge employees on their",
+        "after": ".",
+        "answers": [
+          "results"
+        ],
+        "explanation": "V nahrávce: „People shouldn't be judged on how many hours they're seen at their desks, but on their results.“"
+      },
+      {
+        "before": "The policy will be reviewed after",
+        "after": "months.",
+        "answers": [
+          "six",
+          "6"
+        ],
+        "explanation": "V nahrávce: „We'll review the policy after six months, and we'll ask for your feedback again.“"
+      },
+      {
+        "before": "The application form can be found on the",
+        "after": ".",
+        "answers": [
+          "HR portal"
+        ],
+        "explanation": "V nahrávce: „Just complete the online form on the HR portal and send it to your line manager, who has to reply within fourteen days.“"
+      }
+    ]
+  }
+]

@@ -6,7 +6,7 @@ import {
   type FillItem,
   type McQuestion,
   type Task,
-  type TaskKind,
+  type GeneratedKind,
 } from "./types";
 import { UNITS, VOCAB, shuffle } from "./vocab";
 
@@ -32,7 +32,7 @@ Rules:
 const STR = { type: "string" } as const;
 const STRS = { type: "array", items: STR } as const;
 
-const SCHEMAS: Record<TaskKind, Json> = {
+const SCHEMAS: Record<GeneratedKind, Json> = {
   reading: {
     type: "object",
     properties: {
@@ -109,7 +109,7 @@ const SCHEMAS: Record<TaskKind, Json> = {
   },
 };
 
-function spec(kind: TaskKind, topic: string, vocabHints: string): string {
+function spec(kind: GeneratedKind, topic: string, vocabHints: string): string {
   const vocab = `\nThe students study this vocabulary; where it fits naturally, target 6-10 of these terms (do not copy the definitions):\n${vocabHints}\n`;
   switch (kind) {
     case "reading":
@@ -223,7 +223,7 @@ async function solveStrings(prompt: string): Promise<string[]> {
  * Sestavení jednotlivých typů úloh
  * ------------------------------------------------------------------ */
 
-const INSTRUCTIONS: Record<TaskKind, string> = {
+const INSTRUCTIONS: Record<GeneratedKind, string> = {
   reading: "Choose the correct option according to the information in the text.",
   wordbank: "Choose the correct word from the list to complete the text (note there are more words than you need).",
   wordformation: "Use the word in capitals to form a word that fits the gap.",
@@ -344,7 +344,7 @@ async function buildItems(kind: "wordformation" | "definitions", raw: Json) {
  * Veřejné API
  * ------------------------------------------------------------------ */
 
-export async function generateTask(kind: TaskKind, unit: number | null): Promise<Task> {
+export async function generateTask(kind: GeneratedKind, unit: number | null): Promise<Task> {
   const topic = topicFor(unit);
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {

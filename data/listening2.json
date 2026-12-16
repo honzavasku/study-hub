@@ -1,0 +1,447 @@
+[
+  {
+    "id": "listening2-1",
+    "title": "Selling abroad",
+    "topic": "Exporting",
+    "context": "You will hear a business radio programme. The presenter, Sarah Lane, is talking to Tom Ridley, who helps small companies to export.",
+    "script": "Sarah Lane: Hello, and welcome to Business Matters. With me today is Tom Ridley, who has spent nearly twenty years helping small firms to sell abroad. Tom, let's start at the beginning. What should a company do before it even thinks about exporting?\n\nTom Ridley: Well, people expect me to say find a distributor, or translate your website, but those things come later. The first step is to look honestly at your business at home. If your orders here are often late, or you're short of cash, exporting will only make those problems bigger. I met a furniture maker who won a large order from Denmark and then couldn't produce enough chairs. So make sure you have spare capacity. The other thing you need is patience. Many owners believe they'll see profits within six months. In my experience, it usually takes closer to two years, and you have to be able to afford the wait. It's a bit like planting an orchard. You do a lot of work long before you pick anything.\n\nSarah Lane: We have a question from a listener, Martin, who makes natural cosmetics. He wants to know how to choose his first market. Should he go for the biggest one?\n\nTom Ridley: I'd say no. Big markets look attractive, but everyone else is there too, and advertising costs a fortune. I usually suggest a country that's similar to your own, where the rules and the buying habits won't surprise you. And please go there. Reports are useful, but one week spent visiting shops and talking to buyers will teach you more than any amount of desk research. When one of my clients, a tea company, did that, they discovered that their packaging, which sold well at home, looked cheap to customers there. Of course, they were disappointed at first, but changing a label is far cheaper than launching the wrong product.\n\nSarah Lane: Our next question is about money. Louise asks how she can protect herself against foreign customers who don't pay.\n\nTom Ridley: It's a very sensible worry. With a new customer, ask for some of the money in advance, around thirty per cent is normal, and don't be embarrassed about it. Serious buyers understand. You can also insure your invoices, which costs less than most people imagine. What I wouldn't do is rely on a long contract written by an expensive law firm. A contract is important, of course, but taking someone to court in another country is slow and rarely worth it. And watch the exchange rate. I've seen a healthy profit disappear in three weeks because a currency moved.\n\nSarah Lane: And finally, Tom, what's the most common mistake you see?\n\nTom Ridley: Treating export as a hobby. The owner does it on Friday afternoons when nothing else is happening. Emails from abroad wait for a week, and the customer simply goes elsewhere. You don't need a whole department, but you do need one person who is responsible for it and has the time to do it properly. Language matters less than people think. Replying quickly matters far more. If you can manage that, I think most small firms would be surprised how well they can do.\n\nSarah Lane: Tom Ridley, thank you very much.",
+    "questions": [
+      {
+        "prompt": "What does Tom say a company should do first?",
+        "options": [
+          "Find a reliable distributor abroad.",
+          "Check that the business works well at home.",
+          "Translate its website."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „The first step is to look honestly at your business at home.“"
+      },
+      {
+        "prompt": "What does Tom say about profits from exporting?",
+        "options": [
+          "They often arrive within six months.",
+          "They are higher than profits at home.",
+          "They usually take longer than owners expect."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „In my experience, it usually takes closer to two years“"
+      },
+      {
+        "prompt": "For a first export market, Tom recommends",
+        "options": [
+          "the largest one available.",
+          "one that is similar to the home market.",
+          "one where advertising is free of rules."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „I usually suggest a country that's similar to your own“"
+      },
+      {
+        "prompt": "What did the tea company discover on its visit?",
+        "options": [
+          "Its packaging gave the wrong impression.",
+          "Its prices were much too high.",
+          "A similar tea was already on sale there."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „their packaging, which sold well at home, looked cheap to customers there.“"
+      },
+      {
+        "prompt": "With a new foreign customer, Tom advises",
+        "options": [
+          "asking for full payment before delivery.",
+          "asking for part of the money early.",
+          "hiring an expensive law firm."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „With a new customer, ask for some of the money in advance“"
+      },
+      {
+        "prompt": "What does Tom say about going to court in another country?",
+        "options": [
+          "It is usually not worth the trouble.",
+          "It costs less than insuring invoices.",
+          "It is the surest way to get paid."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „taking someone to court in another country is slow and rarely worth it.“"
+      },
+      {
+        "prompt": "The most common mistake, according to Tom, is",
+        "options": [
+          "not giving exporting enough attention.",
+          "employing too many people to do it.",
+          "doing business in the wrong language."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „Treating export as a hobby.“"
+      },
+      {
+        "prompt": "Tom says a small company needs",
+        "options": [
+          "a separate export department.",
+          "staff who speak several languages.",
+          "one person in charge of exports."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „you do need one person who is responsible for it“"
+      }
+    ]
+  },
+  {
+    "id": "listening2-2",
+    "title": "Cash flow",
+    "topic": "Finance",
+    "context": "You will hear a business radio programme. The presenter, James Cole, is talking to Nina Shah, a financial adviser.",
+    "script": "James Cole: Good evening. This is The Small Business Hour, and my guest is Nina Shah, a financial adviser who works mainly with family firms. Nina, you say that even profitable companies can go bankrupt. How is that possible?\n\nNina Shah: Very easily. Profit is what's left on paper when you take your costs away from your sales. Cash is what's actually in the bank. Imagine you're a builder. You buy materials in March, you pay your workers every Friday, and your customer doesn't pay you until June. The job is profitable, but for three months you have money going out and nothing coming in. The surprising thing is that this often happens to firms that are growing fast, because every new order means more spending before anyone pays. I've seen good businesses close for exactly that reason, with a full order book and an empty bank account.\n\nJames Cole: So what should an owner do about it?\n\nNina Shah: Make a forecast. It doesn't have to be clever. A single sheet showing, week by week for the next three months, what you expect to come in and go out. The important part is to update it every week. People often produce a beautiful plan for the bank and then never look at it again. If you check it regularly, you'll see a problem two months ahead, and that gives you time to talk to your bank. Banks are much more helpful when you arrive early than when you arrive in a panic. And include everything, even the things that only happen once or twice a year, such as tax and insurance. Those are the payments that catch people out. Be honest, too. If a customer usually pays after sixty days, don't write down thirty just because that's what the invoice says.\n\nJames Cole: We have a question from Peter in the audience. His customers are always late paying. Any ideas?\n\nNina Shah: First, send your invoice on the day you finish the job. You'd be amazed how many people wait until the end of the month. Second, make it easy to pay, with your bank details clearly on the page. Some owners offer a discount for early payment, but I'm not keen, because customers often take the discount and still pay late. What works best is a friendly phone call a few days before the money is due. It sounds old-fashioned, but it works far better than an angry letter afterwards. And if someone is still very late, stop supplying them until they've paid. Some owners worry that this will damage the relationship, but a customer who never pays isn't really a customer.\n\nJames Cole: Last question. Is it a good idea to borrow money to solve cash problems?\n\nNina Shah: It can be, as long as you know why you're short of money. If the reason is simply the gap between paying suppliers and being paid, an overdraft is a sensible tool. But if you're losing money on every sale, a loan only delays the problem and makes it bigger. Look at your prices first. Many small firms haven't raised them for years because they're frightened of losing customers. In fact, when they do, they usually lose very few. My advice is to raise them a little at a time, rather than making one big jump every five years. And explain why. People understand that costs go up, because theirs do too.\n\nJames Cole: Nina Shah, thank you.",
+    "questions": [
+      {
+        "prompt": "According to Nina, a profitable firm can fail because",
+        "options": [
+          "its costs are higher than its sales.",
+          "it has to spend money before it receives it.",
+          "its workers are paid too much."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „for three months you have money going out and nothing coming in.“"
+      },
+      {
+        "prompt": "Which firms does Nina say are often affected?",
+        "options": [
+          "Firms that are expanding quickly.",
+          "Firms with very few orders.",
+          "Only firms in the building trade."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „this often happens to firms that are growing fast“"
+      },
+      {
+        "prompt": "Nina says a cash forecast should be",
+        "options": [
+          "very detailed and complex.",
+          "prepared mainly for the bank.",
+          "brought up to date every week."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „The important part is to update it every week.“"
+      },
+      {
+        "prompt": "Why is it useful to see a problem early?",
+        "options": [
+          "Customers will then pay sooner.",
+          "The bank will lower its charges.",
+          "There is time to discuss it with the bank."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „that gives you time to talk to your bank.“"
+      },
+      {
+        "prompt": "What is Nina's first piece of advice to Peter?",
+        "options": [
+          "Offer a discount for early payment.",
+          "Send the invoice as soon as the work is done.",
+          "Send all invoices once a month."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „First, send your invoice on the day you finish the job.“"
+      },
+      {
+        "prompt": "Which method does Nina think works best?",
+        "options": [
+          "Phoning shortly before payment is due.",
+          "Writing a firm letter to late payers.",
+          "Reducing the price for quick payment."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „What works best is a friendly phone call a few days before the money is due.“"
+      },
+      {
+        "prompt": "Borrowing is a bad idea if the firm",
+        "options": [
+          "is waiting to be paid by customers.",
+          "is losing money on what it sells.",
+          "already has an overdraft."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „if you're losing money on every sale, a loan only delays the problem“"
+      },
+      {
+        "prompt": "What does Nina say about raising prices?",
+        "options": [
+          "It usually loses a lot of customers.",
+          "Most small firms do it too often.",
+          "Few customers leave as a result."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „In fact, when they do, they usually lose very few.“"
+      }
+    ]
+  },
+  {
+    "id": "listening2-3",
+    "title": "Customer loyalty",
+    "topic": "Retail",
+    "context": "You will hear a business programme. The presenter, Emma Frost, is talking to Carlos Mendes, who advises shops and restaurants.",
+    "script": "Emma Frost: Welcome to Retail Today. I'm joined by Carlos Mendes, who advises shops and restaurant chains. Carlos, everyone talks about customer loyalty. Is it really worth the effort?\n\nCarlos Mendes: Absolutely. Finding a new customer costs far more than keeping one you already have, yet most companies spend the bulk of their budget chasing strangers. And loyal customers don't just come back. They're less worried about price, and they tell their friends, which is advertising you don't pay for. What they aren't, I'm afraid, is forgiving for ever. Someone who has shopped with you for ten years can still leave after two bad experiences. Think of it like a friendship. It takes years to build and one careless afternoon to damage. The good news is that small, regular efforts work much better than one big, expensive campaign.\n\nEmma Frost: So should every shop have a loyalty card?\n\nCarlos Mendes: Not necessarily. Cards and points are easy to copy. If your competitor offers double points tomorrow, what have you got left? The cards are useful for one thing, which is information. You learn what people buy and when. The trouble is that many firms collect all that data and then do nothing with it. I worked with a chain of garden centres that knew perfectly well who bought roses, but sent every member the same email about barbecues. If you're going to collect information about people, use it to give them something they'd actually want. Otherwise, you've bothered them at the till for nothing. And tell them honestly what you keep and why, because customers are much more careful about that than they used to be.\n\nEmma Frost: Our first question from the audience comes from Hannah, who owns a café. She can't afford a big scheme. What can she do?\n\nCarlos Mendes: Hannah has an advantage over the big chains, because her staff can actually know people. They can remember names and usual orders. It costs nothing. But it only works if the same people are behind the counter, so I'd put my money into keeping good staff. Pay them a bit more than the café down the road if you can. And let them solve small problems themselves, for example by replacing a cold coffee without having to ask the manager. New staff should hear this on their first day. Tell them that an honest mistake made while trying to help a customer will never get them into trouble. Most people want to do a good job, if you let them.\n\nEmma Frost: And when something does go badly wrong?\n\nCarlos Mendes: Apologise quickly and don't argue about whose fault it was. Then do something a little better than the customer expects. A hotel I know lost a guest's booking. They found him another room, of course, but they also drove him to his meeting the next morning. He still talks about it. A complaint that's handled really well can leave someone more loyal than before. What annoys people most isn't the mistake itself, it's being passed from one person to another. And afterwards, find out why it happened. If the same problem comes up three times in a month, it isn't bad luck, it's the way you're working. Fix that, and you'll have far fewer apologies to make.\n\nEmma Frost: Carlos Mendes, thank you.",
+    "questions": [
+      {
+        "prompt": "Carlos says that most companies",
+        "options": [
+          "spend most of their money on attracting new customers.",
+          "do not spend enough on advertising.",
+          "set their prices too high."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „yet most companies spend the bulk of their budget chasing strangers.“"
+      },
+      {
+        "prompt": "What does Carlos say about loyal customers?",
+        "options": [
+          "They will accept any number of mistakes.",
+          "They expect to pay lower prices.",
+          "They recommend the business to others."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „they tell their friends, which is advertising you don't pay for.“"
+      },
+      {
+        "prompt": "According to Carlos, a loyalty card is useful because it",
+        "options": [
+          "cannot be copied by competitors.",
+          "shows the company what people buy.",
+          "lets customers buy goods more cheaply."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „The cards are useful for one thing, which is information.“"
+      },
+      {
+        "prompt": "What was wrong at the garden centres?",
+        "options": [
+          "They did not collect any information.",
+          "Their emails ignored customers' interests.",
+          "They had stopped selling roses."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „knew perfectly well who bought roses, but sent every member the same email about barbecues.“"
+      },
+      {
+        "prompt": "Carlos advises Hannah to spend money on",
+        "options": [
+          "keeping her employees.",
+          "advertising against the big chains.",
+          "a points system."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „so I'd put my money into keeping good staff.“"
+      },
+      {
+        "prompt": "Carlos thinks staff should be allowed to",
+        "options": [
+          "choose their own working hours.",
+          "deal with minor problems on their own.",
+          "give discounts to regular customers."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „let them solve small problems themselves“"
+      },
+      {
+        "prompt": "The hotel impressed its guest by",
+        "options": [
+          "giving him his money back.",
+          "offering him a free night.",
+          "taking him to his meeting."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „they also drove him to his meeting the next morning.“"
+      },
+      {
+        "prompt": "What annoys customers most, according to Carlos?",
+        "options": [
+          "Being sent from one employee to another.",
+          "Having to wait for an apology.",
+          "The original mistake."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „What annoys people most isn't the mistake itself, it's being passed from one person to another.“"
+      }
+    ]
+  },
+  {
+    "id": "listening2-4",
+    "title": "Hiring well",
+    "topic": "Recruitment",
+    "context": "You will hear a radio programme about work. The presenter, David Price, is talking to Grace Liu, a recruitment specialist.",
+    "script": "David Price: Hello, and welcome to Working Life. Today I'm talking to Grace Liu, who has recruited for everything from banks to bakeries. Grace, where do employers go wrong when they advertise a job?\n\nGrace Liu: They write a shopping list. Ten years' experience, three languages, a master's degree. Good candidates read it and think, that isn't me. I'd describe what the person will actually be doing in the first six months, and then list only the three or four things they really can't do without. And put the salary in. Some managers think that leaving it out gives them room to negotiate, but what it mostly does is stop people applying. One more thing. Answer the people who apply, even the ones you turn down. It costs almost nothing, and they remember how you treated them. Some of them may be your customers one day.\n\nDavid Price: And once you've got the applications, how much can you learn from an interview?\n\nGrace Liu: Less than most people believe. We all like people who remind us of ourselves, and we tend to decide in the first few minutes. To fight that, ask every candidate the same questions and write down your marks straight away, before you discuss anyone with a colleague. Even better, give them a small piece of real work to do. Someone who talks beautifully about customer service may be hopeless with an actual angry customer. It needn't take long. Half an hour is plenty. But pay people for anything longer, and never ask candidates to solve a problem that you're actually going to sell to a client. People notice, and word gets round very quickly.\n\nDavid Price: We have a question from Omar, who runs a small design studio. Should he hire for experience or for attitude?\n\nGrace Liu: It depends on how much time he has. If a project starts on Monday and nobody can show the new person anything, he needs experience. But if he can spend a few months training someone, I'd choose attitude every time. Skills can be taught. It's much harder to teach somebody to be curious, or to care whether the client is happy. And in a studio of six people, one person with a poor attitude affects everyone. My suggestion to Omar is to ask candidates about something they've taught themselves recently. It doesn't matter whether it's baking or a new piece of software. What I'm listening for is whether they enjoyed finding out.\n\nDavid Price: Finally, is the job finished once the contract is signed?\n\nGrace Liu: Far from it. Around one in five new employees leaves within the first year, and very often the reason is a bad start. Nobody has prepared a desk, the manager is on holiday, and lunch is eaten alone. Choose a colleague to look after the newcomer, not their boss, and arrange a short talk at the end of every week for the first month. It takes very little time, and it costs a great deal less than recruiting all over again. And give them something useful to finish in the first fortnight, even if it's small. Nothing makes you feel part of a team faster than having done something that other people needed.\n\nDavid Price: Grace Liu, thank you very much.",
+    "questions": [
+      {
+        "prompt": "Grace advises that a job advertisement should",
+        "options": [
+          "list as many requirements as possible.",
+          "describe the work the person will do.",
+          "always ask for a university degree."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „I'd describe what the person will actually be doing in the first six months“"
+      },
+      {
+        "prompt": "What does Grace say about leaving out the salary?",
+        "options": [
+          "It discourages people from applying.",
+          "It helps the employer to negotiate.",
+          "It attracts more serious candidates."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „but what it mostly does is stop people applying.“"
+      },
+      {
+        "prompt": "According to Grace, interviewers tend to",
+        "options": [
+          "take too long to make a decision.",
+          "prefer people who are like them.",
+          "ask too few questions."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „We all like people who remind us of ourselves“"
+      },
+      {
+        "prompt": "What does Grace think is even better than asking fixed questions?",
+        "options": [
+          "Discussing each candidate immediately.",
+          "Holding a second interview.",
+          "Setting a practical task."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „Even better, give them a small piece of real work to do.“"
+      },
+      {
+        "prompt": "Omar should look for an experienced person if",
+        "options": [
+          "there is no time to train anyone.",
+          "his studio is very small.",
+          "his clients are difficult."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „If a project starts on Monday and nobody can show the new person anything, he needs experience.“"
+      },
+      {
+        "prompt": "Why is attitude particularly important in Omar's case?",
+        "options": [
+          "His clients always notice it.",
+          "Training new staff is very expensive.",
+          "One person can affect the whole team."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „in a studio of six people, one person with a poor attitude affects everyone.“"
+      },
+      {
+        "prompt": "Many new employees leave early because",
+        "options": [
+          "they are not welcomed properly.",
+          "their salary is too low.",
+          "the work is too difficult."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „very often the reason is a bad start.“"
+      },
+      {
+        "prompt": "Grace suggests that a newcomer should be looked after by",
+        "options": [
+          "their manager.",
+          "a colleague who is not their boss.",
+          "a trainer from outside the company."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „Choose a colleague to look after the newcomer, not their boss“"
+      }
+    ]
+  },
+  {
+    "id": "listening2-5",
+    "title": "Meetings and time",
+    "topic": "Management",
+    "context": "You will hear a business programme. The presenter, Rebecca Stone, is talking to Paul Adeyemi, a management consultant.",
+    "script": "Rebecca Stone: Good morning. My guest on Office Hours is Paul Adeyemi, a consultant who has been studying how companies spend their time. Paul, why do so many people complain about meetings?\n\nPaul Adeyemi: Because a lot of them have no clear purpose. People meet on Monday because they met last Monday. When I ask what the meeting is supposed to decide, there's often a long silence. My advice is simple: if you can't write the aim in one sentence, cancel it. Passing on information is the worst reason to gather ten people in a room. A short written note does that better, and people can read it when it suits them. Here's an exercise. Work out what an hour of everybody's time costs, and you may be shocked. Ten people sitting for an hour is more than a whole working day.\n\nRebecca Stone: What about the meetings we really do need?\n\nPaul Adeyemi: Keep them small. Once you have more than about seven people, some of them stop contributing and start checking their phones. Send the papers two days before, not during the meeting. And finish with names. It's not enough to agree that something should be done. Somebody has to say, I'll do it, and by when. Without that, you'll be having exactly the same discussion a month later. Some firms hold meetings standing up, which does make them shorter, but it doesn't make them any better. It also helps to have one person running the meeting who is willing to interrupt, politely, when the talk wanders off the subject. That isn't rude. It's what most people in the room are secretly hoping for.\n\nRebecca Stone: We've got a question from Julie, a team leader. Her people are interrupted all day long. Can anything be done?\n\nPaul Adeyemi: Yes, but she has to lead by example. One team I worked with agreed on two quiet hours every morning, with no meetings and no internal messages. It failed in the first week, because the boss kept sending questions. When she stopped, it worked, and the team finished a project nearly a fortnight early. Email is the other problem. Reading it three times a day is enough for most jobs. If something's truly urgent, people will phone. Julie should talk to her team first, though. They know where the interruptions come from better than she does. It might be a noisy printer, or a report that three different departments keep asking for, and those need quite different answers.\n\nRebecca Stone: Last one, Paul. Do longer hours get more done?\n\nPaul Adeyemi: Only for a short time. For a week or two before a deadline, people can do a bit more. After that, they make mistakes, and somebody has to spend time putting them right. I've seen a department cut its working week and produce just as much, because people stopped filling the day with things that didn't matter. So I'd ask a different question. Not how many hours did we work, but what did we finish? It's a less comfortable question, but a far more useful one. Managers set the tone here. If the boss sends messages at eleven at night, people feel they ought to answer, whatever the official policy says. So go home on time yourself, and let your team see you do it.\n\nRebecca Stone: Paul Adeyemi, thank you.",
+    "questions": [
+      {
+        "prompt": "Paul says that many meetings are held",
+        "options": [
+          "mainly out of habit.",
+          "at the wrong time of day.",
+          "with too few people present."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „People meet on Monday because they met last Monday.“"
+      },
+      {
+        "prompt": "To pass on information, Paul recommends",
+        "options": [
+          "a short meeting.",
+          "a written message.",
+          "a telephone call."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „A short written note does that better“"
+      },
+      {
+        "prompt": "Paul says that in larger meetings",
+        "options": [
+          "people argue more often.",
+          "better decisions are made.",
+          "some people stop taking part."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „some of them stop contributing and start checking their phones.“"
+      },
+      {
+        "prompt": "Paul says a meeting should end with",
+        "options": [
+          "a date for the next meeting.",
+          "someone responsible for each action.",
+          "everybody standing up."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „Somebody has to say, I'll do it, and by when.“"
+      },
+      {
+        "prompt": "The quiet hours failed at first because",
+        "options": [
+          "the team disliked the idea.",
+          "customers kept phoning.",
+          "the manager did not respect them."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „It failed in the first week, because the boss kept sending questions.“"
+      },
+      {
+        "prompt": "What does Paul say about email?",
+        "options": [
+          "A few checks a day are usually enough.",
+          "Urgent matters should be sent by email.",
+          "Companies should stop using it."
+        ],
+        "correct": 0,
+        "explanation": "V nahrávce: „Reading it three times a day is enough for most jobs.“"
+      },
+      {
+        "prompt": "According to Paul, working longer hours",
+        "options": [
+          "is necessary to reach targets.",
+          "helps only for a short while.",
+          "has no effect at all."
+        ],
+        "correct": 1,
+        "explanation": "V nahrávce: „Only for a short time.“"
+      },
+      {
+        "prompt": "Paul thinks managers should look at",
+        "options": [
+          "the time people spend at work.",
+          "the number of meetings held.",
+          "what has been completed."
+        ],
+        "correct": 2,
+        "explanation": "V nahrávce: „Not how many hours did we work, but what did we finish?“"
+      }
+    ]
+  }
+]

@@ -3,7 +3,7 @@
 import { dayKey } from "./dates";
 import { applyGrade, type Card, type Grade } from "./srs";
 import { readLocal, updateLocal, useLocal } from "./storage";
-import { TASK_META, TASK_ORDER, type SavedResult, type TaskKind } from "./types";
+import { LISTENING_ORDER, TASK_META, TASK_ORDER, type SavedResult, type TaskKind } from "./types";
 
 export const K_RESULTS = "aj:results";
 export const K_SRS = "aj:srs";
@@ -53,7 +53,7 @@ export function gradeWord(id: string, grade: Grade) {
 /** Průměrné % za posledních `n` pokusů daného typu úlohy (null = bez dat). */
 export function kindAverages(results: SavedResult[], n = 5): Record<TaskKind, number | null> {
   const out = {} as Record<TaskKind, number | null>;
-  for (const kind of TASK_ORDER) {
+  for (const kind of [...TASK_ORDER, ...LISTENING_ORDER]) {
     const rows = results
       .flatMap((r) => r.tasks.filter((t) => t.kind === kind))
       .slice(0, n);

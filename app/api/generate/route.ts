@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { isAuthorized } from "@/lib/access";
 import { generateTask } from "@/lib/claude";
 import { pickFromPool } from "@/lib/pool";
-import { TASK_ORDER, type TaskKind } from "@/lib/types";
+import { TASK_ORDER } from "@/lib/types";
 import { DAILY_LIMIT, refund, reserve } from "@/lib/usage";
 
 export const maxDuration = 300;
@@ -20,7 +20,7 @@ interface Body {
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as Body;
-  const kind = TASK_ORDER.find((k) => k === body.kind) as TaskKind | undefined;
+  const kind = TASK_ORDER.find((k) => k === body.kind);
   if (!kind) {
     return Response.json({ error: "Neznámý typ úlohy." }, { status: 400 });
   }
