@@ -2,39 +2,42 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Jeden font (Geist), jeden akcent, klidné plochy.
-   Paleta: #071013 ink, #23b5d3 tyrkys, #75abbc, #a2aebb, #dfe0e2.
-   Růžová jen jako detail: hlavní herní tlačítko (.btn-pop). */
+/* Jeden font (Geist), klidné tvary, výrazné barvy.
+   Modrá = plochy a postup (paleta #071013, #23b5d3, #75abbc, #a2aebb, #dfe0e2).
+   Sytě červená = detail, který rozbíjí monotónnost: logo, hlavní tlačítko, aktuální krok. */
 :root {
-  --bg: #f6f7f8;
+  --bg: #e9f5f9;
   --surface: #ffffff;
-  --surface-2: #eef0f1;
+  --surface-2: #dbeff5;
   --ink: #071013;
-  --muted: #586773;
-  --line: #dfe0e2;
+  --muted: #4a626d;
+  --line: #c3e0e9;
   --accent: #23b5d3;
+  --deep: #0a4a5c;
+  --red: #e60f28;
   --brand: #0d718a;
   --brand-2: #0d718a;
-  --pop: #ff6fa8;
   --ok: #15803d;
   --warn: #a75f06;
-  --bad: #c22f38;
+  --bad: #c8102a;
   --shadow: none;
 }
 
 [data-theme="dark"] {
   --bg: #071013;
-  --surface: #0c171b;
-  --surface-2: #132227;
+  --surface: #0b1c23;
+  --surface-2: #112b35;
   --ink: #eceef0;
-  --muted: #a2aebb;
-  --line: #1e3037;
+  --muted: #9fbac4;
+  --line: #1d414d;
   --accent: #23b5d3;
-  --brand: #23b5d3;
+  --deep: #0c3c4b;
+  --red: #e60f28;
+  --brand: #3cc6e2;
   --brand-2: #75abbc;
   --ok: #4ade80;
   --warn: #fbbf24;
-  --bad: #f87171;
+  --bad: #ff6b72;
   --shadow: none;
 }
 
@@ -94,6 +97,28 @@ body {
   background: color-mix(in oklab, var(--surface-2) 55%, var(--surface));
 }
 
+/* modrý pruh s nadpisem karty */
+.card-head {
+  background: var(--accent);
+  color: #071013;
+  padding: 0.7rem 1.25rem;
+  border-radius: calc(0.875rem - 1px) calc(0.875rem - 1px) 0 0;
+}
+/* tmavě modrá plocha: vnořené prvky si přeberou světlé barvy */
+.card.deep {
+  --ink: #ffffff;
+  --muted: #c3e4ec;
+  --surface-2: rgb(255 255 255 / 0.18);
+  --bad: #ff5566;
+  background: var(--deep);
+  border-color: transparent;
+  color: var(--ink);
+}
+.card.deep.hover-lift:hover {
+  background: color-mix(in oklab, var(--deep) 90%, var(--accent));
+  border-color: var(--accent);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -129,14 +154,14 @@ body {
 .btn-primary:hover:not(:disabled) {
   background: color-mix(in oklab, var(--accent) 86%, var(--ink));
 }
-.btn-pop {
-  color: #071013;
+.btn-red {
+  color: #fff;
   border-color: transparent;
-  background: var(--pop);
+  background: var(--red);
   font-weight: 600;
 }
-.btn-pop:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--pop) 86%, var(--ink));
+.btn-red:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--red) 85%, #000);
 }
 .btn-ghost {
   background: transparent;
@@ -162,9 +187,9 @@ body {
   background: var(--surface-2);
 }
 .chip[data-active="true"] {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: #071013;
+  border-color: var(--accent);
 }
 
 .input {

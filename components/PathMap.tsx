@@ -11,16 +11,16 @@ export const STOP_ICON: Record<StopKind, LucideIcon> = { words: Layers, quiz: Za
 function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) {
   const done = unit.stops.filter((s) => s.done).length;
   return (
-    <section className="card p-5">
-      <div className="mb-3 flex items-baseline justify-between gap-3">
+    <section className="card">
+      <div className="card-head flex items-center justify-between gap-3">
         <h2 className="text-base font-semibold">
-          {unit.info.short} <span className="font-normal text-muted">Unit {unit.info.unit}</span>
+          {unit.info.short} <span className="font-normal">Unit {unit.info.unit}</span>
         </h2>
-        <span className="shrink-0 text-sm tabular-nums text-muted">
+        <span className="shrink-0 rounded-md bg-white px-2 py-0.5 text-sm font-semibold tabular-nums">
           {done} / {unit.stops.length}
         </span>
       </div>
-      <ol>
+      <ol className="p-2.5">
         {unit.stops.map((s, i) => {
           const current = s.id === currentId;
           const Icon = s.done ? Check : STOP_ICON[s.kind];
@@ -46,8 +46,8 @@ function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) 
                     s.done
                       ? "border-transparent bg-[var(--accent)] text-[#071013]"
                       : current
-                        ? "border-[var(--accent)] text-brand ring-4 ring-[var(--accent)]/20"
-                        : "border-line text-muted",
+                        ? "border-[var(--red)] bg-[var(--red)] text-white ring-4 ring-[var(--red)]/20"
+                        : "border-line bg-surface-2 text-brand",
                   )}
                 >
                   <Icon className="size-4" strokeWidth={s.done ? 2.5 : 1.75} />
@@ -56,7 +56,7 @@ function Unit({ unit, currentId }: { unit: MapUnit; currentId: string | null }) 
                   <span className="block text-sm font-medium">{s.title}</span>
                   <span className="block text-xs text-muted">{s.detail}</span>
                 </span>
-                {current && <span className="btn btn-pop shrink-0 !px-3.5 !py-1.5">Hrát</span>}
+                {current && <span className="btn btn-red shrink-0 !px-3.5 !py-1.5">Hrát</span>}
               </Link>
             </li>
           );
@@ -83,13 +83,13 @@ export function PathMap({
         <Unit key={u.info.unit} unit={u} currentId={currentId} />
       ))}
 
-      <section className="card p-5">
+      <section className="card deep p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Boss: písemka 25. 1.</h2>
             <p className="text-sm text-muted">{bossNote}</p>
           </div>
-          <Link href="/testy?start=full" className={cx("btn", currentId === "boss" && "btn-pop")}>
+          <Link href="/testy?start=full" className={cx("btn", currentId === "boss" && "btn-red")}>
             Celý test
           </Link>
         </div>

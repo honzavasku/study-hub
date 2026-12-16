@@ -33,7 +33,7 @@ const NAV: { href: string; label: string; icon: LucideIcon }[] = [
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3">
-      <span className="grid size-8 place-items-center rounded-lg bg-ink text-xs font-semibold text-bg">
+      <span className="grid size-8 place-items-center rounded-lg bg-[var(--red)] text-xs font-semibold text-white">
         AJ
       </span>
       <span className="leading-tight">
@@ -75,7 +75,7 @@ function MobileLevel() {
   const streak = now === 0 ? 0 : streakOf(activity, now);
   return (
     <span className="mr-1 flex items-center gap-2 text-sm font-semibold tabular-nums">
-      <span className="rounded-md bg-brand/12 px-2 py-0.5 text-brand">Lv {lv.level}</span>
+      <span className="rounded-md bg-[var(--accent)] px-2 py-0.5 text-[#071013]">Lv {lv.level}</span>
       <span className={cx("flex items-center gap-0.5", streak > 0 ? "text-warn" : "text-muted")}>
         <Flame className="size-4" /> {streak}
       </span>
@@ -89,12 +89,12 @@ function Countdown() {
   const written = daysUntil(EXAM_WRITTEN, now);
   const oral = daysUntil(EXAM_ORAL, now);
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
-      <p className="eyebrow">Písemka 25. 1.</p>
+    <div className="rounded-xl bg-[var(--accent)] p-4 text-[#071013]">
+      <p className="text-[0.8125rem] font-medium">Písemka 25. 1.</p>
       <p className="display mt-1 text-2xl leading-none">
         {written > 0 ? czDays(written) : written === 0 ? "Dnes!" : "Hotovo"}
       </p>
-      <p className="mt-2 text-xs text-muted">
+      <p className="mt-2 text-xs">
         Ústní 27. 1. {oral > 0 ? `· za ${czDays(oral)}` : ""}
       </p>
     </div>
@@ -119,7 +119,7 @@ export function Shell({ children }: { children: ReactNode }) {
               className={cx(
                 "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
                 active(href)
-                  ? "bg-surface-2 text-ink"
+                  ? "bg-[var(--accent)] text-[#071013]"
                   : "text-muted hover:bg-surface-2/70 hover:text-ink",
               )}
             >
@@ -160,7 +160,7 @@ export function Shell({ children }: { children: ReactNode }) {
             aria-current={active(href) ? "page" : undefined}
             className={cx(
               "flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[0.68rem] font-medium transition",
-              active(href) ? "text-ink" : "text-muted",
+              active(href) ? "bg-[var(--accent)] text-[#071013]" : "text-muted",
             )}
           >
             <Icon className="size-5" strokeWidth={active(href) ? 2.1 : 1.6} />

@@ -42,7 +42,7 @@ export function ProgressRing({
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(100, value));
-  const color = { brand: "var(--brand)", ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)" }[tone];
+  const color = { brand: "var(--accent)", ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)" }[tone];
   const angle = mark !== undefined ? (mark / 100) * 2 * Math.PI - Math.PI / 2 : 0;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
@@ -90,7 +90,7 @@ export function Bar({
   mark?: number;
   height?: number;
 }) {
-  const color = { brand: "var(--brand)", ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)" }[tone];
+  const color = { brand: "var(--accent)", ok: "var(--ok)", warn: "var(--warn)", bad: "var(--bad)" }[tone];
   return (
     <div className="relative w-full overflow-hidden rounded-full bg-surface-2" style={{ height }}>
       <div
@@ -131,7 +131,7 @@ export function Segmented<T extends string>({
           onClick={() => onChange(o.value)}
           className={cx(
             "rounded-md px-3 py-1.5 text-sm font-medium transition",
-            value === o.value ? "bg-surface text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink",
+            value === o.value ? "bg-[var(--accent)] text-[#071013]" : "text-muted hover:text-ink",
           )}
         >
           {o.label}

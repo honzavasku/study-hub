@@ -51,9 +51,11 @@ export default function MapPage() {
 
   const rail = (
     <>
-      <div className="card p-5">
-        <h2 className="mb-4 text-base font-semibold">Denní úkoly</h2>
-        <QuestList />
+      <div className="card">
+        <h2 className="card-head text-base font-semibold">Denní úkoly</h2>
+        <div className="p-5">
+          <QuestList />
+        </div>
       </div>
       <div className="card flex items-center gap-4 p-5">
         <ProgressRing value={ready?.percent ?? 0} size={72} stroke={7} mark={PASS_PERCENT} tone={ready ? toneFor(ready.percent) : "brand"}>

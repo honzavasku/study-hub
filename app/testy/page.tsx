@@ -305,10 +305,10 @@ function Hub({
 
       <button
         onClick={() => start("full")}
-        className="card hover-lift fade-up group mb-6 flex w-full flex-wrap items-center justify-between gap-6 p-6 text-left sm:p-7"
+        className="card deep hover-lift fade-up group mb-6 flex w-full flex-wrap items-center justify-between gap-6 p-6 text-left sm:p-7"
       >
         <div className="min-w-[260px] flex-1">
-          <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-bad/12 px-2 py-1 text-xs font-medium text-bad">
+          <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-[var(--red)] px-2 py-1 text-xs font-medium text-white">
             <Swords className="size-3.5" /> Boss fight
           </p>
           <h2 className="display text-2xl">Celý test = zkouška nanečisto</h2>
@@ -323,7 +323,7 @@ function Hub({
             </p>
           </div>
         </div>
-        <span className="btn btn-pop">
+        <span className="btn btn-red">
           Do boje <ArrowRight className="size-4" />
         </span>
       </button>
@@ -340,7 +340,7 @@ function Hub({
               style={{ animationDelay: `${60 + i * 50}ms` }}
             >
               <div className="flex items-center justify-between">
-                <span className="grid size-8 place-items-center rounded-lg bg-surface-2 text-sm font-semibold">{i + 1}</span>
+                <span className="grid size-8 place-items-center rounded-lg bg-[var(--accent)] text-sm font-semibold text-[#071013]">{i + 1}</span>
                 <span className="text-xs font-semibold text-muted">
                   {meta.points} b. · ~{meta.minutes} min
                 </span>
@@ -578,7 +578,7 @@ function Placeholder({
   return (
     <section className="card p-5 sm:p-7">
       <div className="mb-5 flex items-center gap-3">
-        <span className="grid size-8 place-items-center rounded-lg bg-surface-2 text-sm font-semibold">{index + 1}</span>
+        <span className="grid size-8 place-items-center rounded-lg bg-[var(--accent)] text-sm font-semibold text-[#071013]">{index + 1}</span>
         <div>
           <h2 className="text-lg font-semibold leading-tight">{meta.label}</h2>
           <p className="text-xs text-muted">{meta.points} b.</p>
