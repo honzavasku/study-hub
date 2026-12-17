@@ -11,7 +11,7 @@ export const PM_SCHEME: Scheme = {
   id: "pm",
   cv: { label: "Body ze cvičení", max: 60, admit: 36, hint: "Aktivita 40 %, prezentace 15 %, hodnocení jiného týmu 5 %" },
   exam: { label: "Závěrečný test", max: 40, min: 24 },
-  notes: ["Bez 36 b. ze cvičení tě k závěrečnému testu nepustí.", "V testu musíš mít aspoň 24 b., jinak je to nedostatečně."],
+  notes: [],
 };
 
 export const AJ_SCHEME: Scheme = {

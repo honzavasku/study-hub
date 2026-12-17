@@ -5,18 +5,33 @@ import { examNeed, gradeFor, type Scheme } from "@/lib/grading";
 import { useLocal } from "@/lib/storage";
 
 const NO_VALUE: number | null = null;
+
+/** Červená čárka na liště: tam, kam se musíš vždy dostat. Posunutá o půl šířky palce, aby seděla na posuvníku. */
+function MinTick({ at, max }: { at: number; max: number }) {
+  const pct = (at / max) * 100;
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute -top-1 h-5 w-[3px] rounded-full bg-bad"
+      style={{ left: `calc(${pct}% + ${(0.5 - pct / 100) * 16}px - 1.5px)` }}
+    />
+  );
+}
 type Target = "60" | "75" | "90";
 
 function PointsField({
   label,
   hint,
   max,
+  min,
   value,
   onChange,
 }: {
   label: string;
   hint?: string;
   max: number;
+  /** minimum, které musíš mít vždy (červená čárka) */
+  min?: number;
   value: number | null;
   onChange: (v: number) => void;
 }) {
@@ -43,16 +58,25 @@ function PointsField({
           z {max} b.
         </span>
       </div>
-      <input
-        type="range"
-        aria-label={label}
-        min={0}
-        max={max}
-        step={0.5}
-        value={value ?? 0}
-        onChange={(e) => onChange(clamp(e.target.valueAsNumber))}
-        className="mt-2 block w-full cursor-pointer accent-[var(--accent)]"
-      />
+      <div className="relative mt-2.5">
+        <input
+          type="range"
+          aria-label={label}
+          min={0}
+          max={max}
+          step={0.5}
+          value={value ?? 0}
+          onChange={(e) => onChange(clamp(e.target.valueAsNumber))}
+          className="block w-full cursor-pointer accent-[var(--accent)]"
+        />
+        {min !== undefined && <MinTick at={min} max={max} />}
+      </div>
+      {min !== undefined && (
+        <p className="mt-1 text-xs font-semibold text-bad">
+          <span aria-hidden className="mr-1 inline-block h-2.5 w-[3px] rounded-full bg-bad align-middle" />
+          Minimum {min} b.
+        </p>
+      )}
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -80,7 +104,7 @@ export function GradeCalc({ scheme, ready }: { scheme: Scheme; ready: number | n
       <div className="grid gap-6 @lg:grid-cols-[1fr_auto] @lg:items-center">
         <div className="space-y-4">
           <h2 className="text-lg font-semibold">Kolik bodů opravdu potřebuješ</h2>
-          <PointsField label={scheme.cv.label} hint={scheme.cv.hint} max={scheme.cv.max} value={cv} onChange={setCv} />
+          <PointsField label={scheme.cv.label} hint={scheme.cv.hint} max={scheme.cv.max} min={scheme.cv.admit} value={cv} onChange={setCv} />
           {scheme.oral && (
             <PointsField
               label={`${scheme.oral.label} (tvůj odhad)`}
@@ -101,6 +125,29 @@ export function GradeCalc({ scheme, ready }: { scheme: Scheme; ready: number | n
                 { value: "90", label: "Jednička" },
               ]}
             />
+          </div>
+          <div>
+            <div className="flex items-end justify-between gap-3 text-sm">
+              <span className="font-semibold">{scheme.exam.label}</span>
+              <span className="whitespace-nowrap text-muted">
+                {entered && possible ? `potřebuješ ${need} b.` : `až ${scheme.exam.max} b.`}
+              </span>
+            </div>
+            <div className="relative mt-2.5 h-2 rounded-full bg-surface-2">
+              <div
+                className="h-full rounded-full bg-[var(--accent)]"
+                style={{ width: `${entered && possible ? needPct : 0}%`, transition: "width 0.5s cubic-bezier(0.2,0.7,0.2,1)" }}
+              />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-1.5 h-5 w-[3px] rounded-full bg-bad"
+                style={{ left: `calc(${(scheme.exam.min / scheme.exam.max) * 100}% - 1.5px)` }}
+              />
+            </div>
+            <p className="mt-1.5 text-xs font-semibold text-bad">
+              <span aria-hidden className="mr-1 inline-block h-2.5 w-[3px] rounded-full bg-bad align-middle" />
+              Minimum {scheme.exam.min} b. ({Math.round((scheme.exam.min / scheme.exam.max) * 100)} %), pod ním je to nedostatečně
+            </p>
           </div>
         </div>
 
