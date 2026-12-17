@@ -4,11 +4,13 @@ import { Flame } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { BadgeIcon, QuestList, bossHp } from "@/components/game";
+import { GradeCalc } from "@/components/GradeCalc";
 import { PathMap } from "@/components/PathMap";
 import { ProgressRing, toneFor } from "@/components/ui";
 import { czDays, dayKey, daysUntil, DAY, EXAM_WRITTEN, startOfDay } from "@/lib/dates";
 import { BADGES, useGame } from "@/lib/game";
 import { percent } from "@/lib/grade";
+import { AJ_SCHEME } from "@/lib/grading";
 import { buildMap, useUnitBest } from "@/lib/map";
 import { readiness, streakOf, useActivity, useResults, useSrs } from "@/lib/progress";
 import { useNow } from "@/lib/storage";
@@ -115,6 +117,8 @@ export default function MapPage() {
             <div className="mt-4 space-y-3">{rail}</div>
           </details>
         </div>
+
+        <GradeCalc scheme={AJ_SCHEME} ready={ready?.percent ?? null} />
 
         <div className="mt-6">
           <PathMap

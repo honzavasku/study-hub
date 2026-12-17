@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { BossBar, bossHp } from "@/components/game";
+import { GradeCalc } from "@/components/GradeCalc";
 import { Bar, toneFor } from "@/components/ui";
 import { czDays, daysUntil } from "@/lib/dates";
 import { percent } from "@/lib/grade";
+import { PM_SCHEME } from "@/lib/grading";
 import { mastery, TOPICS, wrongQuestions } from "@/lib/pm/bank";
 import { pmReadiness, useExamDate, usePmResults, usePmStats } from "@/lib/pm/store";
 import { useNow } from "@/lib/storage";
@@ -53,6 +55,8 @@ export default function PmPage() {
           <input type="date" className="input mt-1 block" value={date} onChange={(e) => setDate(e.target.value)} />
         </label>
       </div>
+
+      <GradeCalc scheme={PM_SCHEME} ready={ready} />
 
       <section className="card deep mt-6 p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

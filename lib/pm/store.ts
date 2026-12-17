@@ -3,6 +3,7 @@
 /** Pokrok v managementu (localStorage, klíče pm:). Level, XP a série jsou společné pro celý hub. */
 import type { SrsState } from "@/lib/progress";
 import { updateLocal, useLocal } from "@/lib/storage";
+import { PM_EXAM_DEFAULT } from "@/lib/subjects";
 
 export const K_PM_RESULTS = "pm:results";
 export const K_PM_STATS = "pm:stats";
@@ -30,8 +31,11 @@ export const usePmResults = () => useLocal(K_PM_RESULTS, EMPTY_RESULTS);
 export const usePmStats = () => useLocal(K_PM_STATS, EMPTY_STATS);
 export const usePmCards = () => useLocal(K_PM_CARDS, EMPTY_CARDS);
 export const usePmOpen = () => useLocal(K_PM_OPEN, EMPTY_OPEN);
-/** Datum zkoušky ve tvaru RRRR-MM-DD, prázdné = nezadané. */
-export const useExamDate = () => useLocal<string>(K_PM_DATE, "");
+/** Datum zkoušky ve tvaru RRRR-MM-DD; dokud ho student nezmění, je to termín z IS. */
+export function useExamDate(): [string, (v: string) => void] {
+  const [stored, set] = useLocal<string>(K_PM_DATE, "");
+  return [stored || PM_EXAM_DEFAULT, set];
+}
 
 export function savePmResult(r: PmResult) {
   updateLocal(K_PM_RESULTS, EMPTY_RESULTS, (prev) => [r, ...prev].slice(0, 100));

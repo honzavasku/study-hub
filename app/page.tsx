@@ -15,6 +15,12 @@ function inDays(days: number): string {
   return days === 0 ? "Zkouška je dnes" : `Zkouška za ${czDays(days)}`;
 }
 
+function soonLabel(exam: { date: string; label: string }, now: number): string {
+  const d = new Date(`${exam.date}T09:00:00`);
+  const left = now === 0 ? null : daysUntil(d, now);
+  return `${exam.label} ${d.getDate()}. ${d.getMonth() + 1}.${left !== null && left >= 0 ? ` · za ${czDays(left)}` : ""}`;
+}
+
 export default function HubPage() {
   const now = useNow();
   const [ajResults] = useResults();
@@ -27,7 +33,7 @@ export default function HubPage() {
       : {
           aj: { when: inDays(daysUntil(EXAM_WRITTEN, now)), ready: readiness(ajResults)?.percent ?? null },
           pm: {
-            when: pmDate ? inDays(daysUntil(new Date(`${pmDate}T09:00:00`), now)) : "Termín zatím nezadaný",
+            when: inDays(daysUntil(new Date(`${pmDate}T09:00:00`), now)),
             ready: pmReadiness(pmResults),
           },
         };
@@ -60,7 +66,9 @@ export default function HubPage() {
                   <ArrowRight className="size-5 shrink-0" />
                 </span>
               ) : (
-                <span className="text-sm font-semibold text-muted">Chystá se</span>
+                <span className="text-sm font-semibold text-muted">
+                  {s.exam ? soonLabel(s.exam, now) : "Chystá se"}
+                </span>
               )}
             </>
           );

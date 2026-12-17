@@ -32,8 +32,8 @@ export const TOPICS_C: Topic[] = [
       [2, "Co patří mezi složky emoční inteligence podle Golemana?", "Sebeuvědomění a empatie", "Rozpětí řízení a centralizace", "Analytické IQ a paměť", "Donucovací a odměňovací moc", "Jde o práci s emocemi svými i cizími."],
     ],
     open: [
-      ["Popište Fiedlerův kontingenční model.", ["Neexistuje jeden nejlepší styl", "Styl zaměřený na úkol, nebo na vztahy (LPC)", "Situace: vztahy, struktura úkolu, poziční moc", "Styl je daný, mění se situace nebo vedoucí"]],
-      ["Vysvětlete zdroje manažerské moci a uveďte příklady.", ["Poziční moc: legitimní, odměňovací, donucovací", "Osobní moc: expertní, referenční, vztahová", "Příklady", "Obě složky se potřebují"]],
+      ["Říká se, že neexistuje jeden nejlepší styl vedení. Použijte Fiedlerův model a vysvětlete, kdy se hodí styl zaměřený na úkol a kdy na vztahy.", ["Styl zaměřený na úkol nebo na vztahy (LPC)", "Situace: vztahy, struktura úkolu, poziční moc", "Styl je daný, mění se situace nebo vedoucí", "Příklad příznivé a nepříznivé situace"]],
+      ["Nový vedoucí týmu nemůže nikoho odměnit ani potrestat. Z jakých zdrojů moci může přesto čerpat? Rozlište moc z funkce a moc z osobnosti.", ["Poziční moc: legitimní, odměňovací, donucovací", "Osobní moc: expertní, referenční, vztahová", "Příklady použitelné bez formálních pravomocí", "Obě složky se doplňují"]],
     ],
   },
   {
@@ -66,8 +66,8 @@ export const TOPICS_C: Topic[] = [
       [2, "Čím se tým liší od pracovní skupiny?", "Má společný cíl a vzájemnou odpovědnost za výsledek", "Má vždy více než dvacet členů", "Nemá žádné rozdělené role", "Jeho výstup je jen součet nezávislých výkonů", "Ve skupině se výkony jednotlivců jen sčítají."],
     ],
     open: [
-      ["Popište komunikační proces a uveďte tři bariéry.", ["Odesílatel, kódování, kanál, dekódování, příjemce", "Zpětná vazba", "Šum", "Tři bariéry s příkladem"]],
-      ["Popište fáze vývoje týmu a roli manažera ve fázi bouření.", ["Pět fází ve správném pořadí", "Stručný popis každé", "Konflikt v bouření je normální", "Manažer: vyjasnit cíle a role, nechat spor proběhnout věcně"]],
+      ["Vedoucí pošle týmu důležitou změnu e-mailem a polovina lidí ji pochopí špatně. Rozeberte komunikační proces a řekněte, kde mohlo dojít ke zkreslení.", ["Odesílatel, kódování, kanál, dekódování, příjemce", "Zpětná vazba", "Šum a bariéry (žargon, předsudek, nevhodný kanál)", "Lepší volba kanálu a ověření porozumění"]],
+      ["Nový projektový tým se po týdnu začal hádat o role a postup. Ve které fázi vývoje je, co ho čeká dál a jak má vedoucí pomoci?", ["Je ve fázi bouření (storming)", "Pořadí: formování, bouření, normování, výkon, rozpuštění", "Konflikt je v této fázi normální", "Vedoucí vyjasní cíle a role a nechá spor proběhnout věcně"]],
     ],
   },
   {
@@ -103,8 +103,8 @@ export const TOPICS_C: Topic[] = [
       [2, "Čím se metoda PERT liší od metody CPM?", "Pracuje s optimistickým, nejpravděpodobnějším a pesimistickým odhadem času", "Hodnotí pouze náklady projektu", "Slouží jen k výstupní kontrole kvality", "Vychází z předpokladu, že dobu trvání každé činnosti známe předem zcela přesně", "PERT se hodí tam, kde je doba činností nejistá."],
     ],
     open: [
-      ["Popište kontrolní proces na příkladu kavárny.", ["Standard (co a kolik)", "Měření skutečnosti", "Porovnání a odchylka", "Nápravné opatření"]],
-      ["Rozlište efektivnost a hospodárnost. Může být firma hospodárná, a přitom neefektivní?", ["Efektivnost: dosažení cíle", "Hospodárnost: poměr ke zdrojům", "Ano, může levně vyrábět něco, co nikdo nechce", "Příklad"]],
+      ["Fitness centrum chce hlídat čistotu šaten. Navrhněte, jak by to udělalo podle čtyř kroků kontrolního procesu.", ["Standard: co je čisto a jak často", "Měření skutečného stavu", "Porovnání a odchylka", "Nápravné opatření"]],
+      ["Dvě pekárny vyrábějí rohlíky: první je levná, ale polovinu vyhodí, druhá všechno prodá, ale draze. Posuďte obě z hlediska efektivnosti a hospodárnosti.", ["Efektivnost: dosažení cíle", "Hospodárnost: poměr výsledku ke zdrojům", "Zařazení obou pekáren", "Závěr: obě mají jiný problém"]],
     ],
   },
   {
@@ -139,8 +139,8 @@ export const TOPICS_C: Topic[] = [
       [2, "Lidé se změně brání, protože nevědí, proč přichází. Co pomůže nejvíce?", "Otevřeně vysvětlit důvody a zapojit je", "Tajit podrobnosti do poslední chvíle", "Zpřísnit kontrolu", "Obavy ignorovat", "Odpor je informace o tom, co lidem chybí."],
     ],
     open: [
-      ["Popište Lewinův model řízení změny.", ["Rozmrazení: uvědomění potřeby změny", "Změna: zavádění nového", "Zmrazení: upevnění", "Příklad z praxe", "Změna je i psychologický proces"]],
-      ["Popište křivku Kübler-Rossové a její význam pro manažera.", ["Pět fází ve správném pořadí", "Popis grafu: pokles a postupný vzestup nálady a výkonu", "Negativní reakce jsou normální", "Co manažer v jednotlivých fázích dělá"]],
+      ["Firma přechází z papírové evidence na nový systém. Rozepište to do tří fází Lewinova modelu a řekněte, co má v každé vedení dělat.", ["Rozmrazení: uvědomění potřeby změny", "Změna: zavádění nového systému", "Zmrazení: upevnění nových postupů", "Příklad kroků v každé fázi"]],
+      ["Zaměstnanci se dozvědí, že se jejich oddělení slučuje s jiným. Jaké reakce lze čekat podle křivky Kübler-Rossové a jak na ně má manažer reagovat?", ["Pět fází ve správném pořadí", "Pokles nálady a výkonu a postupný návrat", "Negativní reakce jsou normální", "Co manažer v jednotlivých fázích dělá"]],
     ],
   },
   {
@@ -170,14 +170,14 @@ export const TOPICS_C: Topic[] = [
       [2, "Pracovník pravidlo dodržuje jen ze strachu z trestu. Na které úrovni morálního vývoje je?", "Předkonvenční", "Konvenční", "Postkonvenční", "Transformační", "Rozhoduje vlastní trest a prospěch."],
       [2, "Zásada „Nedělej v zahraničí nic, co bys neudělal doma“ vystihuje:", "morální absolutismus", "kulturní relativismus", "individualismus", "amorální přístup", "Stejné zásady platí všude; rizikem je kulturní imperialismus."],
       [2, "Která z hodnot je podle Rokeache instrumentální?", "Čestnost", "Štěstí", "Svoboda", "Bezpečí rodiny", "Instrumentální hodnota je způsob chování, ne cílový stav."],
-      [2, "Vedoucí toleruje pozdní příchody jen svým oblíbencům. Kterou spravedlnost porušuje především?", "Procedurální", "Komutativní", "Interakční", "Žádnou, jde jen o motivaci", "Pravidlo se neuplatňuje na všechny stejně."],
+      [2, "Při povyšování rozhoduje vedoucí podle sympatií a kritéria nikomu neřekl. Kterou složku organizační spravedlnosti tím porušuje především?", "Procedurální", "Komutativní", "Interakční", "Žádnou, povyšování není otázka spravedlnosti", "Spravedlivý postup má jasná a stejná kritéria pro všechny."],
       [1, "Co vystihuje udržitelný rozvoj?", "Naplnit dnešní potřeby, aniž ohrozíme potřeby budoucích generací", "Zvyšovat výrobu za každou cenu", "Zastavit veškerou výrobu", "Prezentovat firmu navenek jako ekologickou a odpovědnou bez ohledu na budoucnost", "Definice Světové komise pro životní prostředí a rozvoj."],
       [2, "Který pohled na morálku staví na první místo vlastní dlouhodobý zájem?", "Individualistický", "Utilitaristický", "Pohled spravedlnosti", "Pohled morálních práv", "Předpokládá, že dlouhodobý vlastní zájem vede i k férovosti."],
       [1, "Kdo je oznamovatel (whistleblower)?", "Člověk, který upozorní na neetické či nezákonné jednání v organizaci", "Mluvčí firmy pro média", "Manažer, který ve firmě odpovídá za sestavení a zveřejnění zprávy o udržitelnosti ESG", "Auditor najatý konkurencí", "Potřebuje ochranu před odvetou."],
     ],
     open: [
-      ["Vyjmenujte a charakterizujte čtyři etické pohledy.", ["Utilitaristický: užitek pro nejvíce lidí", "Individualistický: dlouhodobý vlastní zájem", "Spravedlnosti: férové zacházení", "Morálních práv: ochrana základních práv", "Stejný čin mohou posoudit různě"]],
-      ["Vysvětlete Friedmanovu doktrínu a porovnejte ji s ESG.", ["Friedman: zisk pro vlastníky v mezích pravidel", "Sociální otázky patří státu", "ESG: životní prostředí, společnost, řízení", "Argument pro a proti"]],
+      ["Firma zvažuje přesun výroby do levnější země. Posuďte to z pohledu utilitarismu, individualismu, spravedlnosti a morálních práv.", ["Utilitaristický: celkový užitek pro co nejvíce lidí", "Individualistický: dlouhodobý vlastní zájem", "Spravedlnosti: férové zacházení", "Morálních práv: ochrana základních práv", "Pohledy mohou vést k odlišnému závěru"]],
+      ["Akcionář tvrdí, že firma má dělat jen zisk. Obhajte jeho postoj podle Friedmana a pak ho zpochybněte pohledem ESG a stakeholderů.", ["Friedman: zisk pro vlastníky v mezích pravidel", "Argument pro tento postoj", "ESG: životní prostředí, společnost, řízení", "Argument proti a závěr"]],
     ],
   },
 ];

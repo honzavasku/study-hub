@@ -8,7 +8,12 @@ export interface Subject {
   color: string;
   /** null = předmět se teprve chystá */
   href: string | null;
+  /** termín z IS VŠE (RRRR-MM-DD), pokud už ho známe */
+  exam?: { date: string; label: string };
 }
+
+/** Termín písemky z managementu z IS VŠE. Dá se přepsat v Přehledu. */
+export const PM_EXAM_DEFAULT = "2027-01-13";
 
 export const SUBJECTS: Subject[] = [
   {
@@ -29,19 +34,21 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "prov",
-    code: null,
+    code: "3MA112",
     name: "Provozní management",
     about: "Čeká na vzorový test a zápisky",
     color: "#9ccc65",
     href: null,
+    exam: { date: "2027-01-11", label: "Zkouška" },
   },
   {
     id: "aj1",
     code: "2AJ211",
     name: "Angličtina pro ekonomická studia 1",
-    about: "Lehčí angličtina, přijde po zkouškách",
+    about: "Zápočet už začátkem ledna, předmět se chystá",
     color: "#7aa7ff",
     href: null,
+    exam: { date: "2027-01-05", label: "Zápočet" },
   },
   {
     id: "es",

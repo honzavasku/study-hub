@@ -19,7 +19,7 @@ export const TOPICS_B: Topic[] = [
     ],
     mc: [
       [1, "Co zobrazuje především organigram?", "Formální vztahy nadřízenosti a rozdělení práce", "Neformální přátelství mezi zaměstnanci", "Finanční toky ve firmě", "Časový postup výroby", "Neformální vazby organigram nezachytí."],
-      [1, "Co vyjadřuje rozpětí řízení?", "Počet přímých podřízených jednoho vedoucího", "Počet úrovní řízení mezi vrcholem a první linií", "Celkový počet manažerů", "Dobu potřebnou k rozhodnutí", "Anglicky span of control."],
+      [1, "Manažerka má osm přímých podřízených, kteří mají další podřízené. Co je pro ni rozpětí řízení?", "Osm, tedy počet jejích přímých podřízených", "Celkový počet lidí v celém jejím útvaru", "Počet úrovní řízení pod ní", "Počet porad, které za týden svolá", "Rozpětí se počítá jen z přímých podřízených."],
       [2, "Firma se stejným počtem zaměstnanců rozšíří rozpětí řízení. Co se obvykle stane?", "Struktura se zploští a ubude úrovní řízení", "Úrovně řízení přibudou", "Počet vedoucích pracovníků výrazně vzroste", "Komunikační cesty se prodlouží", "Jeden vedoucí řídí víc lidí, takže je potřeba méně stupňů."],
       [1, "Zaměstnanec má současně vedoucího svého odborného útvaru i vedoucího projektu. Jaká je to struktura?", "Maticová", "Liniová", "Funkcionální", "Divizní", "Dva nadřízení jsou znakem maticové struktury."],
       [2, "Co je hlavní nevýhodou maticové struktury?", "Konflikty a nejasná odpovědnost kvůli dvojímu vedení", "Nemožnost sdílet tytéž odborníky mezi více projekty", "Velmi nízká pružnost", "Úplná absence specializace", "Dva šéfové mohou chtít protichůdné věci."],
@@ -33,7 +33,7 @@ export const TOPICS_B: Topic[] = [
       [2, "Vedoucí předá podřízené přípravu rozpočtu i s potřebnými pravomocemi. Jak se to nazývá?", "Delegování", "Centralizace", "Zplošťování", "Outsourcing", "Delegování je předání úkolu spolu s pravomocí."],
     ],
     open: [
-      ["Popište maticovou organizační strukturu.", ["Kombinace funkční a projektové (divizní) struktury", "Zaměstnanec má dva nadřízené", "Výhody: sdílení odborníků, pružnost", "Nevýhody: konflikty, nejasná odpovědnost", "Příklad, kde se hodí"]],
+      ["Softwarová firma zavádí maticovou strukturu. Popište ji na příkladu vývojáře a vysvětlete, co firmě přinese a jaká rizika přidá.", ["Vývojář podléhá odbornému útvaru i vedoucímu projektu", "Výhody: sdílení odborníků, pružnost", "Rizika: konflikty a nejasná odpovědnost", "Kdy se maticová struktura vyplatí"]],
       ["Uveďte tři znaky nehierarchické struktury a konkrétní příklad.", ["Minimum úrovní řízení", "Vysoká autonomie a samořízení", "Rozhodování v týmech nebo kruzích", "Příklad (holakracie v Zappos, týmy Buurtzorg)", "Alespoň jedno riziko"]],
     ],
   },
@@ -67,8 +67,8 @@ export const TOPICS_B: Topic[] = [
       [2, "Jaké riziko má vybírat lidi jen podle toho, zda „sedí do kultury“?", "Firma přijímá jen podobné lidi a upevňuje předsudky", "Diverzita v týmu nekontrolovaně vzroste", "Firemní kultura se přestane přenášet", "Uchazeči nemohou dostat žádnou zpětnou vazbu", "Proto se mluví i o „culture add“, tedy co nového člověk přinese."],
     ],
     open: [
-      ["Navrhněte strukturovaný pohovor na konkrétní pozici.", ["Otázky vycházejí z popisu pozice", "Stejné pro všechny uchazeče", "Jedna otázka na chování a jedna situační", "Předem daná bodovací škála, nezávislé hodnocení"]],
-      ["Jak zjistíte, jestli školení fungovalo?", ["Reakce účastníků", "Učení: co se naučili", "Chování: zda to používají v práci", "Výsledky pro firmu"]],
+      ["Hledáte brigádníka na zákaznickou podporu. Sestavte krátký pohovor tak, aby byl férový ke všem uchazečům, a řekněte, jak je potom porovnáte.", ["Otázky vycházejí z popisu pozice", "Stejné otázky pro všechny uchazeče", "Jedna otázka na minulé chování a jedna situační", "Předem daná škála hodnocení a nezávislé hodnocení"]],
+      ["Firma uspořádala školení prodejních dovedností. Popište čtyři úrovně hodnocení podle Kirkpatricka a u každé uveďte, co byste zjišťoval.", ["Reakce: spokojenost účastníků", "Učení: co se skutečně naučili", "Chování: zda to používají v práci", "Výsledky: dopad na tržby nebo kvalitu"]],
     ],
   },
   {
@@ -86,7 +86,7 @@ export const TOPICS_B: Topic[] = [
     ],
     mc: [
       [1, "Co znamená glokalizace?", "Přizpůsobení globálního produktu místním podmínkám", "Úplný ústup firmy z mezinárodních trhů zpět domů", "Jednotnou nabídku bez ohledu na zemi", "Přesun veškeré výroby zpět domů", "Spojení slov globalizace a lokalizace."],
-      [2, "Která vlna globalizace je spojena s železnicí, parníkem a telegrafem a skončila první světovou válkou?", "Globalizace 1.0", "Globalizace 2.0", "Globalizace 3.0", "Globalizace 4.0", "První vlna 19. století trvala do roku 1914."],
+      [2, "Podle dělení na globalizaci 1.0 až 4.0: která vlna je spojena s železnicí, parníkem a telegrafem a skončila první světovou válkou?", "Globalizace 1.0", "Globalizace 2.0", "Globalizace 3.0", "Globalizace 4.0", "První vlna 19. století trvala do roku 1914."],
       [2, "Čím je charakteristická globalizace 4.0?", "Umělou inteligencí, daty a internetem věcí", "Zámořskými objevy a koloniemi", "Poválečnou obnovou a vznikem mezinárodních institucí", "Nástupem parního stroje", "Souvisí se čtvrtou průmyslovou revolucí."],
       [2, "Ke které vlně patří poválečná obnova ekonomik a vznik mezinárodních organizací?", "Globalizace 2.0", "Globalizace 1.0", "Globalizace 3.0", "Globalizace 4.0", "Druhá vlna začíná po roce 1945."],
       [2, "Co NEPATŘÍ mezi čtyři aspekty globalizace podle Mezinárodního měnového fondu?", "Sjednocování mateřských jazyků", "Obchod a transakce", "Pohyb kapitálu a investic", "Šíření znalostí a informací", "Čtvrtým aspektem je migrace a pohyb osob."],
@@ -99,8 +99,8 @@ export const TOPICS_B: Topic[] = [
       [1, "Z jaké teorie vychází Big Mac index?", "Z parity kupní síly", "Z očekávaného užitku", "Z dvoufaktorové teorie", "Z teorie otevřených systémů", "Porovnává cenu stejného zboží a tím i kurzy měn."],
     ],
     open: [
-      ["Co je globalizace? Uveďte tři výhody a tři nevýhody.", ["Definice: propojování ekonomik, politiky, kultury a technologií", "Tři výhody (nabídka, ceny, inovace…)", "Tři nevýhody (nerovnosti, tradice, ekologie…)", "Krátký příklad"]],
-      ["Vysvětlete glokalizaci na příkladu firmy.", ["Spojení globalizace a lokalizace", "Co zůstává stejné (značka, know-how)", "Co se upravuje (nabídka, marketing)", "Konkrétní firma"]],
+      ["Česká firma chce prodávat v Asii. Popište, v čem jí globalizace pomáhá a čím jí může škodit; uveďte po třech argumentech.", ["Globalizace jako propojování ekonomik, kultur a technologií", "Tři výhody (trhy, ceny, inovace…)", "Tři nevýhody (konkurence, nerovnosti, závislost…)", "Vztah ke konkrétní firmě"]],
+      ["Vyberte mezinárodní značku a ukažte, co na ní zůstává ve všech zemích stejné a co upravuje pro místní trhy.", ["Glokalizace jako spojení globálního a lokálního", "Co zůstává stejné (značka, know-how)", "Co se upravuje (nabídka, marketing)", "Konkrétní firma a příklad"]],
     ],
   },
   {
@@ -119,7 +119,7 @@ export const TOPICS_B: Topic[] = [
       ["Deci a Ryan", "Autonomie, kompetence, vztahy."],
     ],
     mc: [
-      [1, "Který faktor patří podle Herzberga mezi motivátory?", "Uznání", "Mzda", "Firemní pravidla", "Pracovní podmínky", "Motivátory souvisejí s obsahem práce."],
+      [1, "Který z faktorů patří podle Herzberga mezi hygienické?", "Pracovní podmínky", "Uznání za dobře odvedenou práci", "Pocit osobního úspěchu", "Možnost profesního růstu", "Hygienické faktory se týkají okolností práce, ne jejího obsahu."],
       [2, "Firma zrekonstruuje kanceláře a zpřehlední směrnice. Co to podle Herzberga nejspíš přinese?", "Sníží nespokojenost, ale samo nevytvoří motivaci", "Trvale zvýší motivaci i výkon", "Na nespokojenost ani motivaci to nemá vůbec žádný vliv", "Naplní potřebu seberealizace", "Jde o hygienické faktory."],
       [2, "Která teorie vychází z porovnávání vlastního poměru vkladů a odměn s poměrem u druhých?", "Teorie spravedlnosti (Adams)", "Teorie očekávání (Vroom)", "Teorie ERG (Alderfer)", "Teorie cílů (Locke)", "Pocit křivdy vede ke snížení úsilí nebo k odchodu."],
       [2, "Student je přesvědčený, že se látku nenaučí, ať udělá cokoli. Která složka Vroomovy teorie je nízká?", "Očekávání (expektance)", "Instrumentalita", "Valence", "Spravedlnost", "Očekávání: zvládnu to, když se budu snažit?"],
@@ -134,8 +134,8 @@ export const TOPICS_B: Topic[] = [
       [2, "Proč může finanční odměna někdy snížit vnitřní motivaci?", "Člověk začne činnost vnímat jen jako cestu k penězům", "Peníze nikdy nikoho nemotivují", "Odměna automaticky zvyšuje pocit autonomie", "Odměna ruší potřebu zpětné vazby", "Vnější důvod může vytlačit ten vnitřní."],
     ],
     open: [
-      ["Porovnejte vnitřní a vnější motivaci. Proč může peněžní odměna vnitřní motivaci snížit?", ["Vnitřní: zájem, smysl, rozvoj", "Vnější: mzda, bonusy, tlak", "Odměna může přesunout důvod činnosti na peníze", "Ztráta pocitu autonomie", "Jak to kombinovat"]],
-      ["Vysvětlete Herzbergovu teorii a řekněte, zda přidání peněz zvýší motivaci.", ["Hygienické faktory a jejich účinek", "Motivátory a jejich účinek", "Mzda je hygienický faktor", "Zvýšení sníží nespokojenost, účinek slábne"]],
+      ["Brigádník rád vymýšlí obsah na sítě pro spolek. Spolek mu začne platit za každý příspěvek a jeho nadšení klesne. Vysvětlete, co se stalo a jak tomu předejít.", ["Vnitřní motivace: zájem, smysl, rozvoj", "Vnější motivace: odměna jako důvod činnosti", "Odměna může vnitřní důvod vytlačit", "Ztráta pocitu autonomie", "Jak odměnu nastavit, aby nevadila"]],
+      ["Do jakých dvou skupin dělí faktory práce Herzberg? Zařaďte do nich pět příkladů z běžné firmy a řekněte, co by změna jednotlivých faktorů způsobila.", ["Hygienické faktory a jejich účinek", "Motivátory a jejich účinek", "Alespoň tři příklady hygienických a dva motivátorů", "Hygiena jen snižuje nespokojenost, motivaci přináší obsah práce"]],
     ],
   },
 ];
